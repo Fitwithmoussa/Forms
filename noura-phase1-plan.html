@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noura's Plan · Fit With Moussa</title>
+<style>
+:root{--bg:#0a0a0a;--card:#141414;--bd:#2a2a2a;--lime:#c8f04a;--org:#f97316;--tx:#f2f2f2;--mut:#9a9a9a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:'Century Gothic','Avenir Next','Trebuchet MS',-apple-system,'Segoe UI',Arial,sans-serif;font-weight:300;line-height:1.55;font-size:15px}
+.wrap{max-width:640px;margin:0 auto;padding:28px 18px 48px}
+b,strong{font-weight:700}
+.head{border:1px solid var(--bd);background:var(--card);border-radius:14px;padding:22px 20px}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);font-weight:700}
+h1{font-size:30px;font-weight:800;line-height:1.15;margin:8px 0 6px}
+.sub{color:var(--mut);font-size:14px}
+.tabin{position:absolute;opacity:0;pointer-events:none}
+.tabs{position:sticky;top:0;z-index:10;background:var(--bg);padding:12px 0;margin-top:14px;display:flex;gap:8px}
+.tabs label{flex:1;text-align:center;padding:12px 8px;border:1px solid var(--bd);border-radius:10px;font-weight:800;font-size:15px;cursor:pointer;background:var(--card);color:var(--tx)}
+#t-nut:checked~.tabs label[for=t-nut]{background:var(--lime);border-color:var(--lime);color:#0a0a0a}
+#t-trn:checked~.tabs label[for=t-trn]{background:var(--org);border-color:var(--org);color:#0a0a0a}
+.panel{display:none}
+#t-nut:checked~#nut,#t-trn:checked~#trn{display:block}
+#nut{--ac:var(--lime)}#trn{--ac:var(--org)}
+.sec{margin-top:26px}
+.sec>h2{font-size:20px;font-weight:800;color:var(--ac);margin-bottom:4px}
+.sec>.hint{color:var(--mut);font-size:13px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-top:10px}
+.card h3{font-size:16px;font-weight:800;margin-bottom:8px}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cell{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;text-align:center}
+.cell .big{font-size:22px;font-weight:800;color:var(--ac);line-height:1.2}
+.cell .lab{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.fm{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--bd);font-size:14px}
+.fm:first-of-type{border-top:0}
+.fm b{color:var(--ac);min-width:40px;font-size:12px;letter-spacing:.06em;padding-top:2px}
+.opt h3 span{color:var(--ac)}
+.opt ul{list-style:none}
+.opt li{padding:6px 0;border-top:1px solid var(--bd);display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.opt li:first-child{border-top:0}
+.opt li em{font-style:normal;color:var(--mut);white-space:nowrap;font-size:13px}
+.hand{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hand .cell{text-align:left}
+.hand .emo{font-size:26px}
+.hand .t{font-weight:800;margin-top:4px}
+.hand .d{font-size:13px;color:var(--mut)}
+.plate{display:flex;gap:6px;margin-top:10px}
+.plate div{border:1px solid var(--lime);border-radius:8px;padding:14px 6px;text-align:center;font-size:13px;font-weight:700;color:var(--lime)}
+.plate span{display:block;color:var(--mut);font-weight:300;font-size:12px}
+.tbl{overflow-x:auto;margin-top:10px;border:1px solid var(--bd);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:12.5px}
+th,td{padding:8px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+th{color:var(--ac);font-weight:700;background:var(--card)}
+td:nth-child(n+3){text-align:center}
+.arrows{list-style:none}
+.arrows li{padding:6px 0 6px 22px;position:relative;font-size:14px}
+.arrows li:before{content:"→";position:absolute;left:0;color:var(--ac)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
+.week div{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px 2px;text-align:center;font-size:11px;color:var(--mut)}
+.week div b{display:block;color:var(--tx);font-size:12px}
+.week .on{border-color:var(--org)}
+.week .on b{color:var(--org)}
+.blk{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);font-weight:700;margin:14px 0 4px}
+.blk:first-of-type{margin-top:0}
+.fmt{font-size:13px;color:var(--mut);margin-bottom:6px}
+.ex{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--bd)}
+.blk+.fmt+.ex,.blk+.ex{border-top:0}
+.ex .n{font-weight:800;color:var(--org);min-width:20px;font-size:16px}
+.ex .b{flex:1}
+.ex .nm{font-size:14.5px;font-weight:700}
+.ex .rx{font-size:13px;color:var(--mut)}
+.watch{color:var(--org);text-decoration:none;font-size:13px;font-weight:700;border:1px solid var(--org);border-radius:8px;padding:6px 10px;white-space:nowrap}
+.swap li{font-size:14px;padding:7px 0;border-top:1px solid var(--bd);list-style:none}
+.swap li:first-child{border-top:0}
+.swap li b{color:var(--org)}
+.hard{margin-top:30px}
+.hard h2{font-size:20px;font-weight:800;margin-bottom:6px}
+.hard li:before{color:var(--tx)}
+.sign{margin-top:14px;font-weight:800;font-size:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="head">
+  <div class="eyebrow">Fit With Moussa · Nutrition + Movement</div>
+  <h1>Noura's Plan</h1>
+  <div class="sub">Phase 1 · Steady energy, gentle movement</div>
+</div>
+
+<input type="radio" name="tab" id="t-nut" class="tabin" checked>
+<input type="radio" name="tab" id="t-trn" class="tabin">
+<div class="tabs"><label for="t-nut">Nutrition</label><label for="t-trn">Movement</label></div>
+
+<!-- ===================== NUTRITION ===================== -->
+<div class="panel" id="nut">
+
+<div class="sec">
+  <h2>Your Day</h2>
+  <div class="grid4">
+    <div class="cell"><div class="big">6</div><div class="lab">Small meals</div></div>
+    <div class="cell"><div class="big">2–3 h</div><div class="lab">Between meals</div></div>
+    <div class="cell"><div class="big">🤚🏼 1</div><div class="lab">Palm protein each</div></div>
+    <div class="cell"><div class="big">8–10</div><div class="lab">Cups of water</div></div>
+  </div>
+  <div class="note">Each small meal = a protein + a carb. Add vegetables or fruit and a little fat where they fit.</div>
+</div>
+
+<div class="sec">
+  <h2>Phase 1 Focus</h2>
+  <div class="note" style="margin:0 0 4px">FULL = the complete version of the habit. MIN = the smallest version that still counts — use it on hard days instead of skipping.</div>
+  <div class="card">
+    <h3>1 · Eat every 2–3 hours</h3>
+    <div class="fm"><b>FULL</b><span>All 6 small meals</span></div>
+    <div class="fm"><b>MIN</b><span>Never more than 4 hours without eating</span></div>
+  </div>
+  <div class="card">
+    <h3>2 · Protein in every small meal</h3>
+    <div class="fm"><b>FULL</b><span>Protein in all 6</span></div>
+    <div class="fm"><b>MIN</b><span>Protein at breakfast, lunch and dinner</span></div>
+  </div>
+  <div class="card">
+    <h3>3 · Water through the day</h3>
+    <div class="fm"><b>FULL</b><span>8–10 cups a day</span></div>
+    <div class="fm"><b>MIN</b><span>1 glass with every small meal</span></div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>1 · Breakfast</h2>
+  <div class="card opt"><h3><span>A</span> · Eggs + toast</h3><ul>
+    <li>Hard-boiled eggs, 2 eggs <em>~100g · 1 palm</em></li>
+    <li>Brown toast, 1 slice <em>~30g · ½ cupped</em></li>
+    <li>Cucumber <em>100g · 1 fist</em></li>
+  </ul></div>
+  <div class="card opt"><h3><span>B</span> · Warm oats</h3><ul>
+    <li>Oats <em>40g · 1 cupped</em></li>
+    <li>Milk <em>200ml · ½ palm</em></li>
+    <li>Banana, ½ medium <em>~60g · ½ cupped</em></li>
+    <li>Peanut butter, 2 tsp <em>10g · 1 thumb</em></li>
+  </ul></div>
+</div>
+
+<div class="sec">
+  <h2>2 · Mid-Morning</h2>
+  <div class="card opt"><h3><span>A</span> · Yogurt + dates</h3><ul>
+    <li>Greek yogurt, 1 pot <em>~170g · ¾ palm</em></li>
+    <li>Dates, 2 pieces <em>~16g · ½ cupped</em></li>
+  </ul></div>
+  <div class="card opt"><h3><span>B</span> · Apple + almonds</h3><ul>
+    <li>Apple, 1 small <em>~150g · 1 cupped</em></li>
+    <li>Almonds, 10 pieces <em>~12g · 1 thumb</em></li>
+  </ul></div>
+</div>
+
+<div class="sec">
+  <h2>3 · Lunch</h2>
+  <div class="card opt"><h3><span>A</span> · Chicken + rice</h3><ul>
+    <li>Grilled chicken breast <em>120g · 1¼ palms</em></li>
+    <li>Rice, cooked <em>100g · 1 cupped</em></li>
+    <li>Green salad <em>100g · 1 fist</em></li>
+    <li>Olive oil, 1 tsp <em>5g · ½ thumb</em></li>
+  </ul></div>
+  <div class="card opt"><h3><span>B</span> · Kofta + potato</h3><ul>
+    <li>Grilled kofta, well done <em>120g · 1¼ palms</em></li>
+    <li>Boiled potato, 1 medium <em>~150g · 1 cupped</em></li>
+    <li>Mixed vegetables, cooked <em>100g · 1 fist</em></li>
+  </ul></div>
+  <div class="card opt"><h3><span>C</span> · Fish + pasta</h3><ul>
+    <li>Grilled fish <em>130g · 1¼ palms</em></li>
+    <li>Pasta, cooked <em>100g · 1 cupped</em></li>
+    <li>Tomato salad <em>100g · 1 fist</em></li>
+  </ul></div>
+  <div class="card">
+    <h3>Your plate after a strength session</h3>
+    <div class="plate">
+      <div style="flex:2">Vegetables<span>½ plate</span></div>
+      <div style="flex:1">Protein<span>¼</span></div>
+      <div style="flex:1">Carbs<span>¼</span></div>
+    </div>
+    <div class="note">👍🏼 Fat is already in your protein and carb choices.</div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>4 · Afternoon</h2>
+  <div class="card opt"><h3><span>A</span> · Cheese toast</h3><ul>
+    <li>White cheese, packaged <em>40g · ½ palm</em></li>
+    <li>Brown toast, 1 slice <em>~30g · ½ cupped</em></li>
+    <li>Tomato slices <em>100g · 1 fist</em></li>
+  </ul></div>
+  <div class="card opt"><h3><span>B</span> · Egg + hummus</h3><ul>
+    <li>Hard-boiled egg, 1 egg <em>~50g · ½ palm</em></li>
+    <li>Hummus <em>50g · ½ cupped</em></li>
+    <li>Carrot sticks, 2 medium <em>~120g · 1 fist</em></li>
+  </ul></div>
+</div>
+
+<div class="sec">
+  <h2>5 · Dinner</h2>
+  <div class="card opt"><h3><span>A</span> · Cottage cheese plate</h3><ul>
+    <li>Cottage cheese <em>150g · ¾ palm</em></li>
+    <li>Baladi bread, ½ loaf <em>~50g · 1 cupped</em></li>
+    <li>Cucumber <em>100g · 1 fist</em></li>
+    <li>Olive oil, 1 tsp <em>5g · ½ thumb</em></li>
+  </ul></div>
+  <div class="card opt"><h3><span>B</span> · Lentil soup</h3><ul>
+    <li>Lentil soup, 1 bowl <em>250g · 1½ cupped</em></li>
+    <li>White cheese, packaged <em>40g · ½ palm</em></li>
+  </ul></div>
+</div>
+
+<div class="sec">
+  <h2>6 · Before Bed</h2>
+  <div class="card opt"><h3><span>A</span> · Warm milk + dates</h3><ul>
+    <li>Warm milk <em>200ml · ½ palm</em></li>
+    <li>Dates, 2 pieces <em>~16g · ½ cupped</em></li>
+  </ul></div>
+  <div class="card opt"><h3><span>B</span> · Yogurt + banana</h3><ul>
+    <li>Greek yogurt, 1 pot <em>~170g · ¾ palm</em></li>
+    <li>Banana, ½ medium <em>~60g · ½ cupped</em></li>
+  </ul></div>
+</div>
+
+<div class="sec">
+  <h2>Food Safety</h2>
+  <ul class="arrows card">
+    <li>Eggs fully cooked — firm yolk</li>
+    <li>Chicken, meat and fish cooked through — no pink</li>
+    <li>Milk, yogurt and cheese: pasteurized, packaged</li>
+    <li>Wash vegetables and fruit well</li>
+    <li>Skip cold cuts, raw fish and liver</li>
+    <li>Tea or coffee: up to 2 mugs a day</li>
+  </ul>
+  <div class="note">Take only the vitamins your doctor prescribes — nothing else without your doctor's approval.</div>
+</div>
+
+<div class="sec">
+  <h2>Hand Portion Guide</h2>
+  <div class="hint">The meals above already show these next to the grams — this is just the key.</div>
+  <div class="hand">
+    <div class="cell"><div class="emo">🤚🏼</div><div class="t">Palm · Protein</div><div class="d">~90–115g cooked chicken, meat or fish, 2 eggs, or 1 cup Greek yogurt</div></div>
+    <div class="cell"><div class="emo">✊🏼</div><div class="t">Fist · Vegetables</div><div class="d">~100g raw or cooked vegetables</div></div>
+    <div class="cell"><div class="emo">🫴🏼</div><div class="t">Cupped · Carbs</div><div class="d">~100–130g cooked rice, pasta or potato, 1 fruit, or ½ baladi loaf</div></div>
+    <div class="cell"><div class="emo">👍🏼</div><div class="t">Thumb · Fats</div><div class="d">~5–10g oil, nuts or peanut butter</div></div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>Food Reference</h2>
+  <div class="hint">Values per 100g</div>
+  <div class="tbl"><table>
+    <tr><th>Food</th><th>Per Piece</th><th>Protein</th><th>Carbs</th><th>Fat</th><th>Kcal</th></tr>
+    <tr><td>Eggs</td><td>1 egg (~50g) = 6g protein · 72 kcal</td><td>12.6g</td><td>0.7g</td><td>9.5g</td><td>143</td></tr>
+    <tr><td>Chicken breast, grilled</td><td>—</td><td>31g</td><td>0g</td><td>3.6g</td><td>165</td></tr>
+    <tr><td>Grilled kofta</td><td>—</td><td>22g</td><td>3g</td><td>15g</td><td>235</td></tr>
+    <tr><td>Grilled fish</td><td>—</td><td>26g</td><td>0g</td><td>2.7g</td><td>128</td></tr>
+    <tr><td>Greek yogurt</td><td>1 pot (~170g) = 17g protein · 125 kcal</td><td>10g</td><td>4g</td><td>2g</td><td>75</td></tr>
+    <tr><td>Milk</td><td>1 cup (200ml) = 6.5g protein · 120 kcal</td><td>3.3g</td><td>4.8g</td><td>3.3g</td><td>61</td></tr>
+    <tr><td>Cottage cheese</td><td>—</td><td>11g</td><td>3.4g</td><td>4.3g</td><td>98</td></tr>
+    <tr><td>White cheese, packaged</td><td>—</td><td>15g</td><td>3g</td><td>9g</td><td>150</td></tr>
+    <tr><td>Hummus</td><td>—</td><td>7.9g</td><td>14g</td><td>9.6g</td><td>166</td></tr>
+    <tr><td>Lentil soup</td><td>1 bowl (~250g) = 9g protein · 26g carbs · 160 kcal</td><td>3.6g</td><td>10.5g</td><td>1.5g</td><td>65</td></tr>
+    <tr><td>Oats</td><td>—</td><td>13g</td><td>67g</td><td>7g</td><td>380</td></tr>
+    <tr><td>Brown toast</td><td>1 slice (~30g) = 3g protein · 13g carbs · 75 kcal</td><td>11g</td><td>43g</td><td>3.5g</td><td>250</td></tr>
+    <tr><td>Baladi bread</td><td>1 loaf (~100g) = 9g protein · 52g carbs · 260 kcal</td><td>9g</td><td>52g</td><td>1.5g</td><td>260</td></tr>
+    <tr><td>Rice, cooked</td><td>—</td><td>2.7g</td><td>28g</td><td>0.3g</td><td>130</td></tr>
+    <tr><td>Pasta, cooked</td><td>—</td><td>5.8g</td><td>31g</td><td>0.9g</td><td>158</td></tr>
+    <tr><td>Potato, boiled</td><td>1 medium (~150g) = 30g carbs · 130 kcal</td><td>1.9g</td><td>20g</td><td>0.1g</td><td>87</td></tr>
+    <tr><td>Banana</td><td>1 medium (~120g) = 27g carbs · 105 kcal</td><td>1.1g</td><td>23g</td><td>0.3g</td><td>89</td></tr>
+    <tr><td>Dates</td><td>1 date (~8g) = 6g carbs · 23 kcal</td><td>2.5g</td><td>75g</td><td>0.4g</td><td>282</td></tr>
+    <tr><td>Apple</td><td>1 small (~150g) = 21g carbs · 78 kcal</td><td>0.3g</td><td>14g</td><td>0.2g</td><td>52</td></tr>
+    <tr><td>Almonds</td><td>10 almonds (~12g) = 2.5g protein · 6g fat · 70 kcal</td><td>21g</td><td>22g</td><td>50g</td><td>579</td></tr>
+    <tr><td>Peanut butter</td><td>2 tsp (~10g) = 2.5g protein · 5g fat · 59 kcal</td><td>25g</td><td>20g</td><td>50g</td><td>588</td></tr>
+    <tr><td>Olive oil</td><td>1 tsp (~5g) = 5g fat · 44 kcal</td><td>0g</td><td>0g</td><td>100g</td><td>884</td></tr>
+    <tr><td>Green salad</td><td>—</td><td>1.4g</td><td>2.9g</td><td>0.2g</td><td>15</td></tr>
+    <tr><td>Mixed vegetables</td><td>—</td><td>2.9g</td><td>13g</td><td>0.2g</td><td>65</td></tr>
+    <tr><td>Tomato</td><td>1 medium (~120g) = 22 kcal</td><td>0.9g</td><td>3.9g</td><td>0.2g</td><td>18</td></tr>
+    <tr><td>Cucumber</td><td>1 medium (~150g) = 23 kcal</td><td>0.7g</td><td>3.6g</td><td>0.1g</td><td>15</td></tr>
+    <tr><td>Carrot</td><td>1 medium (~60g) = 25 kcal</td><td>0.9g</td><td>10g</td><td>0.2g</td><td>41</td></tr>
+  </table></div>
+  <div class="note">This reference is for you — not a rulebook. Use what helps you.</div>
+</div>
+
+<div class="sec">
+  <h2>Tracking</h2>
+  <ul class="arrows card">
+    <li>Small meals eaten today — out of 6</li>
+    <li>Water — cups today</li>
+    <li>Energy today — low / okay / good</li>
+  </ul>
+</div>
+
+</div>
+
+<!-- ===================== MOVEMENT ===================== -->
+<div class="panel" id="trn">
+
+<div class="sec">
+  <h2>Gentle Movement · 4 Weeks</h2>
+  <div class="grid4">
+    <div class="cell"><div class="big">3×</div><div class="lab">Walks a week</div></div>
+    <div class="cell"><div class="big">3×</div><div class="lab">Home sessions</div></div>
+    <div class="cell"><div class="big">~20</div><div class="lab">Minutes each</div></div>
+    <div class="cell"><div class="big">Chair</div><div class="lab">Only equipment</div></div>
+  </div>
+  <div class="note">Get your doctor's OK before you start.</div>
+</div>
+
+<div class="sec">
+  <h2>Movement Focus</h2>
+  <div class="card">
+    <h3>1 · Walk</h3>
+    <div class="fm"><b>FULL</b><span>25 minutes, 3 days a week</span></div>
+    <div class="fm"><b>MIN</b><span>10 minutes</span></div>
+  </div>
+  <div class="card">
+    <h3>2 · Home sessions</h3>
+    <div class="fm"><b>FULL</b><span>Strength twice + Mobility once</span></div>
+    <div class="fm"><b>MIN</b><span>The Mobility session only</span></div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>Your Week</h2>
+  <div class="hint">Example — move days around as you like</div>
+  <div class="week">
+    <div class="on"><b>Sun</b>Strength</div><div class="on"><b>Mon</b>Walk</div><div class="on"><b>Tue</b>Mobility</div><div class="on"><b>Wed</b>Walk</div><div class="on"><b>Thu</b>Strength</div><div class="on"><b>Fri</b>Walk</div><div><b>Sat</b>Rest</div>
+  </div>
+  <ul class="arrows card">
+    <li>Talk test: you can talk while moving, but not sing</li>
+    <li>Stop well before you feel tired out</li>
+    <li>Water before and after · avoid hot rooms</li>
+    <li>Nothing here has you lying flat on your back</li>
+  </ul>
+</div>
+
+<div class="sec">
+  <h2>Warm-up · Every Session</h2>
+  <div class="card">
+    <div class="ex"><span class="n">1</span><div class="b"><div class="nm">March in place</div><div class="rx">1 min</div></div><a class="watch" href="https://www.youtube.com/results?search_query=march+in+place+warm+up+pregnancy" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">2</span><div class="b"><div class="nm">Shoulder rolls</div><div class="rx">10 reps</div></div><a class="watch" href="https://www.youtube.com/results?search_query=shoulder+rolls+exercise" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">3</span><div class="b"><div class="nm">Arm circles</div><div class="rx">30 sec</div></div><a class="watch" href="https://www.youtube.com/results?search_query=arm+circles+warm+up" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">4</span><div class="b"><div class="nm">Standing hip circles</div><div class="rx">30 sec</div></div><a class="watch" href="https://www.youtube.com/results?search_query=standing+hip+circles+pregnancy" target="_blank" rel="noopener">▶ Watch</a></div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>Strength · Twice a Week</h2>
+  <div class="hint">Go through all 6, rest 60 sec, repeat · Weeks 1–2: 2 rounds · Weeks 3–4: 3 rounds</div>
+  <div class="card">
+    <div class="ex"><span class="n">1</span><div class="b"><div class="nm">Chair sit-to-stand</div><div class="rx">10 reps</div></div><a class="watch" href="https://www.youtube.com/results?search_query=chair+sit+to+stand+exercise+pregnancy" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">2</span><div class="b"><div class="nm">Wall push-up</div><div class="rx">10 reps</div></div><a class="watch" href="https://www.youtube.com/results?search_query=wall+push+up+pregnancy" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">3</span><div class="b"><div class="nm">Standing side leg raise</div><div class="rx">10 each side · hold a chair</div></div><a class="watch" href="https://www.youtube.com/results?search_query=standing+side+leg+raise+holding+chair" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">4</span><div class="b"><div class="nm">Bird dog</div><div class="rx">6 each side · slow</div></div><a class="watch" href="https://www.youtube.com/results?search_query=bird+dog+exercise+pregnancy" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">5</span><div class="b"><div class="nm">Standing calf raise</div><div class="rx">12 reps · hold a chair</div></div><a class="watch" href="https://www.youtube.com/results?search_query=standing+calf+raise+holding+chair" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">6</span><div class="b"><div class="nm">Side-lying clamshell</div><div class="rx">10 each side</div></div><a class="watch" href="https://www.youtube.com/results?search_query=side+lying+clamshell+pregnancy" target="_blank" rel="noopener">▶ Watch</a></div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>Mobility + Breathing · Once a Week</h2>
+  <div class="hint">One round, slow, ~15 min</div>
+  <div class="card">
+    <div class="ex"><span class="n">1</span><div class="b"><div class="nm">Cat-cow</div><div class="rx">8 reps</div></div><a class="watch" href="https://www.youtube.com/results?search_query=cat+cow+stretch+pregnancy" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">2</span><div class="b"><div class="nm">Wide-knee child's pose</div><div class="rx">30 sec</div></div><a class="watch" href="https://www.youtube.com/results?search_query=wide+knee+child%27s+pose+pregnancy" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">3</span><div class="b"><div class="nm">Seated side stretch</div><div class="rx">30 sec each side</div></div><a class="watch" href="https://www.youtube.com/results?search_query=seated+side+stretch+pregnancy" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">4</span><div class="b"><div class="nm">Side-lying open book</div><div class="rx">6 each side</div></div><a class="watch" href="https://www.youtube.com/results?search_query=side+lying+open+book+stretch" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">5</span><div class="b"><div class="nm">Seated belly breathing</div><div class="rx">5 slow breaths</div></div><a class="watch" href="https://www.youtube.com/results?search_query=diaphragmatic+breathing+pregnancy" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">6</span><div class="b"><div class="nm">Pelvic floor squeezes</div><div class="rx">8 reps · 3-sec hold</div></div><a class="watch" href="https://www.youtube.com/results?search_query=pelvic+floor+exercises+pregnancy+kegels" target="_blank" rel="noopener">▶ Watch</a></div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>Cool-down · After Strength</h2>
+  <div class="card">
+    <div class="ex"><span class="n">1</span><div class="b"><div class="nm">Seated hamstring stretch</div><div class="rx">30 sec each leg</div></div><a class="watch" href="https://www.youtube.com/results?search_query=seated+hamstring+stretch+chair" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">2</span><div class="b"><div class="nm">Standing quad stretch</div><div class="rx">30 sec each leg · hold a chair</div></div><a class="watch" href="https://www.youtube.com/results?search_query=standing+quad+stretch+holding+chair" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">3</span><div class="b"><div class="nm">Doorway chest stretch</div><div class="rx">30 sec</div></div><a class="watch" href="https://www.youtube.com/results?search_query=doorway+chest+stretch" target="_blank" rel="noopener">▶ Watch</a></div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>Stop + Call Your Doctor If</h2>
+  <ul class="arrows card">
+    <li>Any bleeding or fluid leaking</li>
+    <li>Dizziness or feeling faint</li>
+    <li>Chest pain or a headache</li>
+    <li>Pain or swelling in your calf</li>
+    <li>Painful, regular tightening in your belly</li>
+    <li>Short of breath before you've started</li>
+    <li>Muscle weakness that affects your balance</li>
+  </ul>
+</div>
+
+</div>
+
+<!-- ===================== SHARED ===================== -->
+<div class="hard">
+  <h2>When Life Gets Hard</h2>
+  <ul class="arrows card">
+    <li>One hard day doesn't undo your progress.</li>
+    <li>Tired day? Rest, then just eat your next small meal.</li>
+    <li>Don't wait for Monday. The next meal or the next walk is the restart.</li>
+    <li>MIN counts as real progress.</li>
+    <li>If a whole week goes off track, message me and I'll adjust the plan with you.</li>
+  </ul>
+  <div class="sign">— Moussa</div>
+</div>
+
+</div>
+</body>
+</html>

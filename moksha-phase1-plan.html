@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moksha's Plan · Fit With Moussa</title>
+<style>
+:root{--bg:#0a0a0a;--card:#141414;--bd:#2a2a2a;--lime:#c8f04a;--org:#f97316;--tx:#f2f2f2;--mut:#9a9a9a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:'Century Gothic','Avenir Next','Trebuchet MS',-apple-system,'Segoe UI',Arial,sans-serif;font-weight:300;line-height:1.55;font-size:15px}
+.wrap{max-width:640px;margin:0 auto;padding:28px 18px 48px}
+b,strong{font-weight:700}
+.head{border:1px solid var(--bd);background:var(--card);border-radius:14px;padding:22px 20px}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);font-weight:700}
+h1{font-size:30px;font-weight:800;line-height:1.15;margin:8px 0 6px}
+.sub{color:var(--mut);font-size:14px}
+.tabin{position:absolute;opacity:0;pointer-events:none}
+.tabs{position:sticky;top:0;z-index:10;background:var(--bg);padding:12px 0;margin-top:14px;display:flex;gap:8px}
+.tabs label{flex:1;text-align:center;padding:12px 8px;border:1px solid var(--bd);border-radius:10px;font-weight:800;font-size:15px;cursor:pointer;background:var(--card);color:var(--tx)}
+#t-nut:checked~.tabs label[for=t-nut]{background:var(--lime);border-color:var(--lime);color:#0a0a0a}
+#t-trn:checked~.tabs label[for=t-trn]{background:var(--org);border-color:var(--org);color:#0a0a0a}
+.panel{display:none}
+#t-nut:checked~#nut,#t-trn:checked~#trn{display:block}
+#nut{--ac:var(--lime)}#trn{--ac:var(--org)}
+.sec{margin-top:26px}
+.sec>h2{font-size:20px;font-weight:800;color:var(--ac);margin-bottom:4px}
+.sec>.hint{color:var(--mut);font-size:13px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-top:10px}
+.card h3{font-size:16px;font-weight:800;margin-bottom:8px}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cell{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;text-align:center}
+.cell .big{font-size:22px;font-weight:800;color:var(--ac);line-height:1.2}
+.cell .lab{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.fm{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--bd);font-size:14px}
+.fm:first-of-type{border-top:0}
+.fm b{color:var(--ac);min-width:40px;font-size:12px;letter-spacing:.06em;padding-top:2px}
+.opt h3 span{color:var(--ac)}
+.opt ul{list-style:none}
+.opt li{padding:6px 0;border-top:1px solid var(--bd);display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.opt li:first-child{border-top:0}
+.opt li em{font-style:normal;color:var(--mut);white-space:nowrap;font-size:13px}
+.hand{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hand .cell{text-align:left}
+.hand .emo{font-size:26px}
+.hand .t{font-weight:800;margin-top:4px}
+.hand .d{font-size:13px;color:var(--mut)}
+.plate{display:flex;gap:6px;margin-top:10px}
+.plate div{border:1px solid var(--lime);border-radius:8px;padding:14px 6px;text-align:center;font-size:13px;font-weight:700;color:var(--lime)}
+.plate span{display:block;color:var(--mut);font-weight:300;font-size:12px}
+.tbl{overflow-x:auto;margin-top:10px;border:1px solid var(--bd);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:12.5px}
+th,td{padding:8px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+th{color:var(--ac);font-weight:700;background:var(--card)}
+td:nth-child(n+3){text-align:center}
+.arrows{list-style:none}
+.arrows li{padding:6px 0 6px 22px;position:relative;font-size:14px}
+.arrows li:before{content:"→";position:absolute;left:0;color:var(--ac)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
+.week div{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px 2px;text-align:center;font-size:11px;color:var(--mut)}
+.week div b{display:block;color:var(--tx);font-size:12px}
+.week .on{border-color:var(--org)}
+.week .on b{color:var(--org)}
+.blk{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);font-weight:700;margin:14px 0 4px}
+.blk:first-of-type{margin-top:0}
+.fmt{font-size:13px;color:var(--mut);margin-bottom:6px}
+.ex{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--bd)}
+.blk+.fmt+.ex,.blk+.ex{border-top:0}
+.ex .n{font-weight:800;color:var(--org);min-width:20px;font-size:16px}
+.ex .b{flex:1}
+.ex .nm{font-size:14.5px;font-weight:700}
+.ex .rx{font-size:13px;color:var(--mut)}
+.watch{color:var(--org);text-decoration:none;font-size:13px;font-weight:700;border:1px solid var(--org);border-radius:8px;padding:6px 10px;white-space:nowrap}
+.swap li{font-size:14px;padding:7px 0;border-top:1px solid var(--bd);list-style:none}
+.swap li:first-child{border-top:0}
+.swap li b{color:var(--org)}
+.hard{margin-top:30px}
+.hard h2{font-size:20px;font-weight:800;margin-bottom:6px}
+.hard li:before{color:var(--tx)}
+.sign{margin-top:14px;font-weight:800;font-size:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="head">
+  <div class="eyebrow">Fit With Moussa · Nutrition + Home Training</div>
+  <h1>Moksha's Plan</h1>
+  <div class="sub">Phase 1 · Simple food on the go, short sessions at home</div>
+</div>
+
+<input type="radio" name="tab" id="t-nut" class="tabin" checked>
+<input type="radio" name="tab" id="t-trn" class="tabin">
+<div class="tabs"><label for="t-nut">Nutrition</label><label for="t-trn">Training</label></div>
+
+<!-- ===================== NUTRITION ===================== -->
+<div class="panel" id="nut">
+
+<div class="sec">
+  <h2>Every Main Meal</h2>
+  <div class="grid4">
+    <div class="cell"><div class="big">🤚🏼 2</div><div class="lab">Palms protein</div></div>
+    <div class="cell"><div class="big">✊🏼 2</div><div class="lab">Fists veg</div></div>
+    <div class="cell"><div class="big">🫴🏼 1–2</div><div class="lab">Cupped carbs</div></div>
+    <div class="cell"><div class="big">👍🏼 1–2</div><div class="lab">Thumbs fat</div></div>
+  </div>
+  <div class="note">3 meals + 1 snack · 3 L water a day · Mix and match any option below — no fixed order.</div>
+</div>
+
+<div class="sec">
+  <h2>Phase 1 Focus</h2>
+  <div class="note" style="margin:0 0 4px">FULL = the complete version of the habit. MIN = the smallest version that still counts — use it on hard days instead of skipping.</div>
+  <div class="card">
+    <h3>1 · Protein at every meal</h3>
+    <div class="fm"><b>FULL</b><span>2 palms of protein at every meal</span></div>
+    <div class="fm"><b>MIN</b><span>1 palm of protein at every meal</span></div>
+  </div>
+  <div class="card">
+    <h3>2 · Never leave empty-handed</h3>
+    <div class="fm"><b>FULL</b><span>Lunch + snack packed before you leave</span></div>
+    <div class="fm"><b>MIN</b><span>Snack in your bag, lunch from the grill house option</span></div>
+  </div>
+  <div class="card">
+    <h3>3 · Prep twice a week</h3>
+    <div class="fm"><b>FULL</b><span>Sunday + Wednesday: grill chicken, boil eggs, cook rice or potatoes (~30 min)</span></div>
+    <div class="fm"><b>MIN</b><span>Sunday only</span></div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>Breakfast</h2>
+  <div class="hint">Under 5 minutes</div>
+  <div class="card opt"><h3><span>A</span> · Eggs + baladi</h3><ul>
+    <li>Boiled eggs, 3 eggs <em>~150g · 1½ palms</em></li>
+    <li>Baladi bread, ½ loaf <em>~50g · 1 cupped</em></li>
+    <li>Tomato + cucumber <em>150g · 1½ fists</em></li>
+  </ul></div>
+  <div class="card opt"><h3><span>B</span> · Overnight oats jar</h3><ul>
+    <li>Greek yogurt <em>250g · 1 palm</em></li>
+    <li>Oats <em>40g · 1 cupped</em></li>
+    <li>Banana, 1 medium <em>~120g · 1 cupped</em></li>
+    <li>Almonds, 10 pieces <em>~12g · 1 thumb</em></li>
+  </ul></div>
+  <div class="card opt"><h3><span>C</span> · Cottage cheese toast</h3><ul>
+    <li>Cottage cheese <em>250g · 1 palm</em></li>
+    <li>Brown toast, 2 slices <em>~60g · 1 cupped</em></li>
+    <li>Cucumber sticks <em>150g · 1½ fists</em></li>
+  </ul></div>
+</div>
+
+<div class="sec">
+  <h2>Lunch</h2>
+  <div class="hint">Packed from home, or bought out</div>
+  <div class="card opt"><h3><span>A</span> · Chicken box</h3><ul>
+    <li>Grilled chicken breast <em>180g · 2 palms</em></li>
+    <li>Rice, cooked <em>150g · 1½ cupped</em></li>
+    <li>Green salad <em>200g · 2 fists</em></li>
+    <li>Olive oil, 1 tsp <em>5g · ½ thumb</em></li>
+  </ul></div>
+  <div class="card opt"><h3><span>B</span> · Grill house</h3><ul>
+    <li>Grilled kofta <em>180g · 2 palms</em></li>
+    <li>Baladi bread, ½ loaf <em>~50g · 1 cupped</em></li>
+    <li>Green salad <em>200g · 2 fists</em></li>
+  </ul></div>
+  <div class="card opt"><h3><span>C</span> · Fish box</h3><ul>
+    <li>Grilled fish <em>200g · 2 palms</em></li>
+    <li>Sweet potato, baked <em>200g · 1½ cupped</em></li>
+    <li>Mixed vegetables <em>200g · 2 fists</em></li>
+    <li>Olive oil, 1 tsp <em>5g · ½ thumb</em></li>
+  </ul></div>
+</div>
+
+<div class="sec">
+  <h2>Snack</h2>
+  <div class="hint">Keep one in your bag</div>
+  <div class="card opt"><h3><span>A</span> · Apple + almonds</h3><ul>
+    <li>Apple, 1 medium <em>~180g · 1 cupped</em></li>
+    <li>Almonds, 10 pieces <em>~12g · 1 thumb</em></li>
+  </ul></div>
+  <div class="card opt"><h3><span>B</span> · Yogurt + orange</h3><ul>
+    <li>Greek yogurt, 1 pot <em>~170g · ¾ palm</em></li>
+    <li>Orange, 1 medium <em>~150g · 1 cupped</em></li>
+  </ul></div>
+  <div class="card opt"><h3><span>C</span> · Turkey + carrots</h3><ul>
+    <li>Turkey slices, 4 slices <em>~80g · 1 palm</em></li>
+    <li>Carrot sticks, 2 medium <em>~120g · 1 fist</em></li>
+  </ul></div>
+</div>
+
+<div class="sec">
+  <h2>After Training</h2>
+  <div class="hint">Your dinner on training days</div>
+  <div class="card opt"><h3><span>A</span> · Chicken pasta</h3><ul>
+    <li>Chicken breast <em>180g · 2 palms</em></li>
+    <li>Pasta, cooked <em>150g · 1½ cupped</em></li>
+    <li>Bell pepper + onion <em>200g · 2 fists</em></li>
+  </ul></div>
+  <div class="card opt"><h3><span>B</span> · Kofta + potato</h3><ul>
+    <li>Grilled kofta <em>180g · 2 palms</em></li>
+    <li>Boiled potato, 1 large <em>~200g · 1½ cupped</em></li>
+    <li>Mixed vegetables <em>200g · 2 fists</em></li>
+  </ul></div>
+  <div class="card">
+    <h3>Your plate after training</h3>
+    <div class="plate">
+      <div style="flex:2">Vegetables<span>½ plate</span></div>
+      <div style="flex:1">Protein<span>¼</span></div>
+      <div style="flex:1">Carbs<span>¼</span></div>
+    </div>
+    <div class="note">👍🏼 Fat is already in your protein and carb choices — no extra oil needed.</div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>Dinner</h2>
+  <div class="hint">Light, on non-training days</div>
+  <div class="card opt"><h3><span>A</span> · Eggs + cheese toast</h3><ul>
+    <li>Eggs, 2 eggs <em>~100g · 1 palm</em></li>
+    <li>Light white cheese <em>50g · ½ palm</em></li>
+    <li>Brown toast, 2 slices <em>~60g · 1 cupped</em></li>
+    <li>Tomato, 1 large <em>~150g · 1½ fists</em></li>
+  </ul></div>
+  <div class="card opt"><h3><span>B</span> · Cottage cheese bowl</h3><ul>
+    <li>Cottage cheese <em>250g · 1 palm</em></li>
+    <li>Apple, 1 medium, sliced <em>~180g · 1 cupped</em></li>
+    <li>Peanut butter, 1 tbsp <em>15g · 1½ thumbs</em></li>
+  </ul></div>
+</div>
+
+<div class="sec">
+  <h2>Hand Portion Guide</h2>
+  <div class="hint">The meals above already show these next to the grams — this is just the key.</div>
+  <div class="hand">
+    <div class="cell"><div class="emo">🤚🏼</div><div class="t">Palm · Protein</div><div class="d">~90–115g cooked meat or fish, 2 eggs, or 1 cup Greek yogurt</div></div>
+    <div class="cell"><div class="emo">✊🏼</div><div class="t">Fist · Vegetables</div><div class="d">~100g raw or cooked vegetables</div></div>
+    <div class="cell"><div class="emo">🫴🏼</div><div class="t">Cupped · Carbs</div><div class="d">~100–130g cooked rice, pasta or potato, 1 fruit, or ½ baladi loaf</div></div>
+    <div class="cell"><div class="emo">👍🏼</div><div class="t">Thumb · Fats</div><div class="d">~5–10g oil, nuts or peanut butter</div></div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>Food Reference</h2>
+  <div class="hint">Values per 100g</div>
+  <div class="tbl"><table>
+    <tr><th>Food</th><th>Per Piece</th><th>Protein</th><th>Carbs</th><th>Fat</th><th>Kcal</th></tr>
+    <tr><td>Eggs</td><td>1 egg (~50g) = 6g protein · 72 kcal</td><td>12.6g</td><td>0.7g</td><td>9.5g</td><td>143</td></tr>
+    <tr><td>Chicken breast, grilled</td><td>—</td><td>31g</td><td>0g</td><td>3.6g</td><td>165</td></tr>
+    <tr><td>Grilled kofta</td><td>—</td><td>22g</td><td>3g</td><td>15g</td><td>235</td></tr>
+    <tr><td>Grilled fish</td><td>—</td><td>26g</td><td>0g</td><td>2.7g</td><td>128</td></tr>
+    <tr><td>Turkey slices</td><td>1 slice (~20g) = 3.5g protein · 21 kcal</td><td>18g</td><td>3g</td><td>2g</td><td>104</td></tr>
+    <tr><td>Greek yogurt</td><td>1 pot (~170g) = 17g protein · 125 kcal</td><td>10g</td><td>4g</td><td>2g</td><td>75</td></tr>
+    <tr><td>Cottage cheese</td><td>—</td><td>11g</td><td>3.4g</td><td>4.3g</td><td>98</td></tr>
+    <tr><td>Light white cheese</td><td>—</td><td>15g</td><td>3g</td><td>9g</td><td>150</td></tr>
+    <tr><td>Baladi bread</td><td>1 loaf (~100g) = 9g protein · 52g carbs · 260 kcal</td><td>9g</td><td>52g</td><td>1.5g</td><td>260</td></tr>
+    <tr><td>Brown toast</td><td>1 slice (~30g) = 3g protein · 13g carbs · 75 kcal</td><td>11g</td><td>43g</td><td>3.5g</td><td>250</td></tr>
+    <tr><td>Oats</td><td>—</td><td>13g</td><td>67g</td><td>7g</td><td>380</td></tr>
+    <tr><td>Rice, cooked</td><td>—</td><td>2.7g</td><td>28g</td><td>0.3g</td><td>130</td></tr>
+    <tr><td>Pasta, cooked</td><td>—</td><td>5.8g</td><td>31g</td><td>0.9g</td><td>158</td></tr>
+    <tr><td>Potato, boiled</td><td>1 large (~200g) = 40g carbs · 175 kcal</td><td>1.9g</td><td>20g</td><td>0.1g</td><td>87</td></tr>
+    <tr><td>Sweet potato, baked</td><td>—</td><td>2g</td><td>21g</td><td>0.2g</td><td>90</td></tr>
+    <tr><td>Banana</td><td>1 medium (~120g) = 27g carbs · 105 kcal</td><td>1.1g</td><td>23g</td><td>0.3g</td><td>89</td></tr>
+    <tr><td>Apple</td><td>1 medium (~180g) = 25g carbs · 95 kcal</td><td>0.3g</td><td>14g</td><td>0.2g</td><td>52</td></tr>
+    <tr><td>Orange</td><td>1 medium (~150g) = 18g carbs · 70 kcal</td><td>0.9g</td><td>12g</td><td>0.1g</td><td>47</td></tr>
+    <tr><td>Almonds</td><td>10 almonds (~12g) = 2.5g protein · 6g fat · 70 kcal</td><td>21g</td><td>22g</td><td>50g</td><td>579</td></tr>
+    <tr><td>Peanut butter</td><td>1 tbsp (~15g) = 4g protein · 7.5g fat · 88 kcal</td><td>25g</td><td>20g</td><td>50g</td><td>588</td></tr>
+    <tr><td>Olive oil</td><td>1 tsp (~5g) = 5g fat · 44 kcal</td><td>0g</td><td>0g</td><td>100g</td><td>884</td></tr>
+    <tr><td>Green salad</td><td>—</td><td>1.4g</td><td>2.9g</td><td>0.2g</td><td>15</td></tr>
+    <tr><td>Mixed vegetables</td><td>—</td><td>2.9g</td><td>13g</td><td>0.2g</td><td>65</td></tr>
+    <tr><td>Tomato</td><td>1 large (~150g) = 27 kcal</td><td>0.9g</td><td>3.9g</td><td>0.2g</td><td>18</td></tr>
+    <tr><td>Cucumber</td><td>1 medium (~150g) = 23 kcal</td><td>0.7g</td><td>3.6g</td><td>0.1g</td><td>15</td></tr>
+    <tr><td>Carrot</td><td>1 medium (~60g) = 25 kcal</td><td>0.9g</td><td>10g</td><td>0.2g</td><td>41</td></tr>
+    <tr><td>Bell pepper</td><td>1 medium (~120g) = 31 kcal</td><td>1g</td><td>6g</td><td>0.3g</td><td>26</td></tr>
+    <tr><td>Onion</td><td>1 medium (~110g) = 44 kcal</td><td>1.1g</td><td>9.3g</td><td>0.1g</td><td>40</td></tr>
+  </table></div>
+  <div class="note">This reference is for you — not a rulebook. Use what helps you.</div>
+</div>
+
+<div class="sec">
+  <h2>Tracking</h2>
+  <ul class="arrows card">
+    <li>Protein at every meal — tick each one</li>
+    <li>Lunch + snack with you before leaving</li>
+    <li>3 L water finished</li>
+    <li>Weigh-in once a week — same morning, before eating</li>
+  </ul>
+  <div class="note">Don't take any supplements without doctor approval.</div>
+</div>
+
+</div>
+
+<!-- ===================== TRAINING ===================== -->
+<div class="panel" id="trn">
+
+<div class="sec">
+  <h2>Home Training · 4 Weeks</h2>
+  <div class="grid4">
+    <div class="cell"><div class="big">3×</div><div class="lab">Sessions a week</div></div>
+    <div class="cell"><div class="big">~30</div><div class="lab">Minutes each</div></div>
+    <div class="cell"><div class="big">0</div><div class="lab">Equipment</div></div>
+    <div class="cell"><div class="big">Wk 3</div><div class="lab">New exercises</div></div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>Training Focus</h2>
+  <div class="card">
+    <h3>1 · Three sessions this week</h3>
+    <div class="fm"><b>FULL</b><span>Session A, B and C</span></div>
+    <div class="fm"><b>MIN</b><span>Warm-up + 1 round of any session (~15 min)</span></div>
+  </div>
+  <div class="card">
+    <h3>2 · Move while you're out</h3>
+    <div class="fm"><b>FULL</b><span>8,000 steps a day</span></div>
+    <div class="fm"><b>MIN</b><span>10-minute walk after lunch</span></div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>Your Week</h2>
+  <div class="hint">Any 3 days with a rest day between — example:</div>
+  <div class="week">
+    <div class="on"><b>Sun</b>A</div><div><b>Mon</b>Rest</div><div class="on"><b>Tue</b>B</div><div><b>Wed</b>Rest</div><div class="on"><b>Thu</b>C</div><div><b>Fri</b>Rest</div><div><b>Sat</b>Rest</div>
+  </div>
+  <ul class="arrows card">
+    <li>Every session: Warm-up → Session → Cool-down</li>
+    <li>Finish each set with 2 reps still in the tank</li>
+    <li>Weeks 3–4: new exercises, same days</li>
+  </ul>
+</div>
+
+<div class="sec">
+  <h2>Warm-up · Every Session</h2>
+  <div class="hint">5 minutes, no rest between moves</div>
+  <div class="card">
+    <div class="ex"><span class="n">1</span><div class="b"><div class="nm">Jumping jacks</div><div class="rx">30 sec</div></div><a class="watch" href="https://www.youtube.com/results?search_query=how+to+do+jumping+jacks+beginner" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">2</span><div class="b"><div class="nm">Arm circles</div><div class="rx">30 sec</div></div><a class="watch" href="https://www.youtube.com/results?search_query=arm+circles+warm+up" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">3</span><div class="b"><div class="nm">Hip circles</div><div class="rx">30 sec</div></div><a class="watch" href="https://www.youtube.com/results?search_query=standing+hip+circles+warm+up" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">4</span><div class="b"><div class="nm">Bodyweight squat</div><div class="rx">10 reps, slow</div></div><a class="watch" href="https://www.youtube.com/results?search_query=how+to+do+bodyweight+squat+beginner" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">5</span><div class="b"><div class="nm">Inchworm</div><div class="rx">5 reps</div></div><a class="watch" href="https://www.youtube.com/results?search_query=how+to+do+inchworm+exercise" target="_blank" rel="noopener">▶ Watch</a></div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>Session A · Full-Body Circuit</h2>
+  <div class="hint">Go through all 5, rest 60 sec, repeat — 3 rounds</div>
+  <div class="card">
+    <div class="blk">Weeks 1–2</div>
+    <div class="ex"><span class="n">1</span><div class="b"><div class="nm">Bodyweight squat</div><div class="rx">12 reps</div></div><a class="watch" href="https://www.youtube.com/results?search_query=how+to+do+bodyweight+squat+beginner" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">2</span><div class="b"><div class="nm">Incline push-up</div><div class="rx">8–10 reps · hands on a table or sofa</div></div><a class="watch" href="https://www.youtube.com/results?search_query=how+to+do+incline+push+up+beginner" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">3</span><div class="b"><div class="nm">Glute bridge</div><div class="rx">15 reps</div></div><a class="watch" href="https://www.youtube.com/results?search_query=how+to+do+glute+bridge" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">4</span><div class="b"><div class="nm">Reverse lunge</div><div class="rx">8 reps each leg</div></div><a class="watch" href="https://www.youtube.com/results?search_query=how+to+do+reverse+lunge+bodyweight" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">5</span><div class="b"><div class="nm">Forearm plank</div><div class="rx">20–30 sec</div></div><a class="watch" href="https://www.youtube.com/results?search_query=how+to+do+forearm+plank+beginner" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="blk">Weeks 3–4</div>
+    <div class="ex"><span class="n">1</span><div class="b"><div class="nm">Sumo squat</div><div class="rx">15 reps</div></div><a class="watch" href="https://www.youtube.com/results?search_query=how+to+do+sumo+squat+bodyweight" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">2</span><div class="b"><div class="nm">Knee push-up</div><div class="rx">10 reps</div></div><a class="watch" href="https://www.youtube.com/results?search_query=how+to+do+knee+push+up" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">3</span><div class="b"><div class="nm">Single-leg glute bridge</div><div class="rx">8 reps each leg</div></div><a class="watch" href="https://www.youtube.com/results?search_query=how+to+do+single+leg+glute+bridge" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">4</span><div class="b"><div class="nm">Split squat</div><div class="rx">10 reps each leg</div></div><a class="watch" href="https://www.youtube.com/results?search_query=how+to+do+bodyweight+split+squat" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">5</span><div class="b"><div class="nm">Plank shoulder taps</div><div class="rx">10 each side</div></div><a class="watch" href="https://www.youtube.com/results?search_query=how+to+do+plank+shoulder+taps" target="_blank" rel="noopener">▶ Watch</a></div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>Session B · Cardio Intervals</h2>
+  <div class="hint">Use a timer. 3 rounds, 1 min rest between rounds</div>
+  <div class="card">
+    <div class="blk">Weeks 1–2</div>
+    <div class="fmt">30 sec work · 30 sec rest</div>
+    <div class="ex"><span class="n">1</span><div class="b"><div class="nm">High-knee march</div><div class="rx">30 sec</div></div><a class="watch" href="https://www.youtube.com/results?search_query=high+knee+march+exercise" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">2</span><div class="b"><div class="nm">Squat to calf raise</div><div class="rx">30 sec</div></div><a class="watch" href="https://www.youtube.com/results?search_query=squat+to+calf+raise+exercise" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">3</span><div class="b"><div class="nm">Shadow boxing</div><div class="rx">30 sec</div></div><a class="watch" href="https://www.youtube.com/results?search_query=shadow+boxing+workout+beginner" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">4</span><div class="b"><div class="nm">Slow mountain climbers</div><div class="rx">30 sec</div></div><a class="watch" href="https://www.youtube.com/results?search_query=slow+mountain+climbers+beginner" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">5</span><div class="b"><div class="nm">Skater steps</div><div class="rx">30 sec</div></div><a class="watch" href="https://www.youtube.com/results?search_query=skater+steps+low+impact+exercise" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="blk">Weeks 3–4</div>
+    <div class="fmt">35 sec work · 25 sec rest</div>
+    <div class="ex"><span class="n">1</span><div class="b"><div class="nm">Butt kicks</div><div class="rx">35 sec</div></div><a class="watch" href="https://www.youtube.com/results?search_query=butt+kicks+exercise" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">2</span><div class="b"><div class="nm">Step-back burpee</div><div class="rx">35 sec · no jump</div></div><a class="watch" href="https://www.youtube.com/results?search_query=step+back+burpee+no+jump" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">3</span><div class="b"><div class="nm">Lateral shuffle</div><div class="rx">35 sec</div></div><a class="watch" href="https://www.youtube.com/results?search_query=lateral+shuffle+exercise+home" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">4</span><div class="b"><div class="nm">Mountain climbers</div><div class="rx">35 sec</div></div><a class="watch" href="https://www.youtube.com/results?search_query=how+to+do+mountain+climbers" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">5</span><div class="b"><div class="nm">Fast feet</div><div class="rx">35 sec</div></div><a class="watch" href="https://www.youtube.com/results?search_query=fast+feet+exercise" target="_blank" rel="noopener">▶ Watch</a></div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>Session C · Core + Legs</h2>
+  <div class="hint">Go through all 6, rest 45 sec, repeat — 3 rounds</div>
+  <div class="card">
+    <div class="blk">Weeks 1–2</div>
+    <div class="ex"><span class="n">1</span><div class="b"><div class="nm">Wall sit</div><div class="rx">30 sec</div></div><a class="watch" href="https://www.youtube.com/results?search_query=how+to+do+wall+sit" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">2</span><div class="b"><div class="nm">Dead bug</div><div class="rx">8 each side</div></div><a class="watch" href="https://www.youtube.com/results?search_query=how+to+do+dead+bug+exercise" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">3</span><div class="b"><div class="nm">Bird dog</div><div class="rx">8 each side</div></div><a class="watch" href="https://www.youtube.com/results?search_query=how+to+do+bird+dog+exercise" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">4</span><div class="b"><div class="nm">Calf raises</div><div class="rx">15 reps</div></div><a class="watch" href="https://www.youtube.com/results?search_query=how+to+do+standing+calf+raises" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">5</span><div class="b"><div class="nm">Side plank on knees</div><div class="rx">15 sec each side</div></div><a class="watch" href="https://www.youtube.com/results?search_query=side+plank+on+knees+beginner" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">6</span><div class="b"><div class="nm">Superman</div><div class="rx">10 reps</div></div><a class="watch" href="https://www.youtube.com/results?search_query=how+to+do+superman+exercise" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="blk">Weeks 3–4</div>
+    <div class="ex"><span class="n">1</span><div class="b"><div class="nm">Wall sit</div><div class="rx">45 sec</div></div><a class="watch" href="https://www.youtube.com/results?search_query=how+to+do+wall+sit" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">2</span><div class="b"><div class="nm">Bicycle crunch</div><div class="rx">12 each side</div></div><a class="watch" href="https://www.youtube.com/results?search_query=how+to+do+bicycle+crunch" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">3</span><div class="b"><div class="nm">Glute bridge march</div><div class="rx">10 each side</div></div><a class="watch" href="https://www.youtube.com/results?search_query=glute+bridge+march+exercise" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">4</span><div class="b"><div class="nm">Single-leg calf raise</div><div class="rx">12 each leg</div></div><a class="watch" href="https://www.youtube.com/results?search_query=single+leg+calf+raise+bodyweight" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">5</span><div class="b"><div class="nm">Side plank</div><div class="rx">20 sec each side</div></div><a class="watch" href="https://www.youtube.com/results?search_query=how+to+do+side+plank" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">6</span><div class="b"><div class="nm">Bear plank hold</div><div class="rx">20 sec</div></div><a class="watch" href="https://www.youtube.com/results?search_query=bear+plank+hold+exercise" target="_blank" rel="noopener">▶ Watch</a></div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>Cool-down · Every Session</h2>
+  <div class="hint">30 sec each, breathe slowly</div>
+  <div class="card">
+    <div class="ex"><span class="n">1</span><div class="b"><div class="nm">Standing hamstring stretch</div><div class="rx">30 sec each leg</div></div><a class="watch" href="https://www.youtube.com/results?search_query=standing+hamstring+stretch" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">2</span><div class="b"><div class="nm">Standing quad stretch</div><div class="rx">30 sec each leg</div></div><a class="watch" href="https://www.youtube.com/results?search_query=standing+quad+stretch" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">3</span><div class="b"><div class="nm">Doorway chest stretch</div><div class="rx">30 sec</div></div><a class="watch" href="https://www.youtube.com/results?search_query=doorway+chest+stretch" target="_blank" rel="noopener">▶ Watch</a></div>
+    <div class="ex"><span class="n">4</span><div class="b"><div class="nm">Child's pose</div><div class="rx">30 sec</div></div><a class="watch" href="https://www.youtube.com/results?search_query=child%27s+pose+stretch" target="_blank" rel="noopener">▶ Watch</a></div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>Bored of a Move? Swap It</h2>
+  <div class="hint">Swap within the same line, same reps or time</div>
+  <ul class="card swap">
+    <li><b>Legs</b> · Squat ↔ Sumo squat ↔ Reverse lunge ↔ Split squat</li>
+    <li><b>Push</b> · Incline push-up ↔ Knee push-up</li>
+    <li><b>Core</b> · Plank ↔ Dead bug ↔ Bird dog ↔ Bear plank hold</li>
+    <li><b>Cardio</b> · Jumping jacks ↔ Shadow boxing ↔ Butt kicks ↔ Fast feet</li>
+  </ul>
+  <div class="note">Sharp pain — not effort or burning — means stop that move and message me.</div>
+</div>
+
+</div>
+
+<!-- ===================== SHARED ===================== -->
+<div class="hard">
+  <h2>When Life Gets Hard</h2>
+  <ul class="arrows card">
+    <li>One hard day doesn't undo your progress.</li>
+    <li>Don't skip or shrink the next meal to make up for it — just eat your next normal meal.</li>
+    <li>Don't wait for Monday. The next meal or the next session is the restart.</li>
+    <li>MIN counts as real progress.</li>
+    <li>If a whole week goes off track, message me and I'll adjust the plan with you.</li>
+  </ul>
+  <div class="sign">— Moussa</div>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Alaa's Tracker</title><style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0a0a;--card:#141414;--bd:#2a2a2a;--tx:#f2f2f2;--mut:#8a8a8a;--n:#c8f04a;--m:#f97316}
+body{background:var(--bg);color:var(--tx);font-family:'Century Gothic','Avenir Next','Trebuchet MS',-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.45;padding-bottom:70px}
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--bd);padding:16px 16px 10px}
+.in,.wrap{max-width:720px;margin:0 auto}.wrap{padding:14px 16px}
+.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--n);font-weight:700}
+h1{font-size:24px;font-weight:800;margin:2px 0 10px}
+.tabs{display:flex;gap:8px}
+.tab{flex:1;padding:11px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--mut);font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.tab[aria-selected=true][data-t=today],.tab[aria-selected=true][data-t=prog]{background:var(--n);color:#0a0a0a;border-color:var(--n)}
+.tab[aria-selected=true][data-t=train]{background:var(--m);color:#0a0a0a;border-color:var(--m)}
+.pane{display:none}.pane.on{display:block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:10px}
+h2{font-size:16px;font-weight:800;margin-bottom:8px}
+.mut{color:var(--mut);font-size:12px}
+.datebar{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.datebar button{width:44px;height:42px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:20px;cursor:pointer}
+input,select,textarea{width:100%;background:#0f0f0f;border:1px solid var(--bd);border-radius:8px;color:var(--tx);font:inherit;font-size:15px;padding:10px}
+input[type=date]{flex:1;color-scheme:dark}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--n)}
+#train input:focus,#train select:focus{border-color:var(--m)}
+.wk{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px}
+.wk b{color:var(--n)}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bar{background:#0f0f0f;border:1px solid var(--bd);border-radius:10px;padding:10px}
+.bar .v{font-weight:800;font-size:16px}.bar .v span{color:var(--mut);font-weight:400;font-size:12px}
+.bar .k{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:1px}
+.track{height:6px;background:#222;border-radius:4px;margin-top:6px;overflow:hidden}.fill{height:100%;background:var(--n);width:0}
+.slot{border-top:1px solid var(--bd);padding:10px 0}.slot:first-of-type{border-top:none}
+.slot .nm{display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:6px}
+.slot .nm span{color:var(--n);font-weight:700;font-size:12px}
+.chk{display:flex;align-items:center;gap:10px;font-size:14px;padding:8px 0;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--n);flex:0 0 22px}
+#train .chk input{accent-color:var(--m)}
+.water{display:flex;gap:6px;flex-wrap:wrap}
+.water button{width:38px;height:38px;border-radius:8px;border:1px solid var(--bd);background:#0f0f0f;color:var(--mut);font-size:16px;cursor:pointer}
+.water button.on{background:var(--n);border-color:var(--n);color:#0a0a0a}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:9px 13px;border-radius:8px;border:1px solid var(--bd);background:#0f0f0f;color:var(--tx);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.chip.on{background:var(--n);border-color:var(--n);color:#0a0a0a}
+#train .chip.on{background:var(--m);border-color:var(--m)}
+.ex{border-top:1px solid var(--bd);padding:12px 0}.ex:first-child{border-top:none}
+.ex .nm{font-weight:800;font-size:14px}.ex .last{font-size:12px;color:var(--m);margin:2px 0 8px}
+.set{display:grid;grid-template-columns:50px 1fr 1fr;gap:8px;align-items:center;margin-bottom:6px}
+.set span{font-size:12px;color:var(--mut)}.set input{padding:9px;text-align:center}
+.btn{display:block;width:100%;padding:13px;border:none;border-radius:10px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;background:var(--n);color:#0a0a0a;margin-top:8px}
+#train .btn{background:var(--m)}
+.btn.ghost{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:#0f0f0f;border:1px solid var(--bd);border-radius:10px;padding:12px}
+.stat .v{font-size:20px;font-weight:800;color:var(--n)}.stat .k{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:1px}
+.list .it{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--bd);padding:9px 0;font-size:13px}.list .it:first-child{border-top:none}
+.list .it b{color:var(--m)}
+.warn{border:1px solid #eab308;color:#eab308;border-radius:12px;padding:12px;font-size:13px;margin-bottom:10px;display:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--n);color:#0a0a0a;font-weight:800;padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:20}
+.toast.show{opacity:1}
+label.f{display:block;font-size:12px;color:var(--mut);margin:8px 0 4px}</style></head><body>
+<header class="top"><div class="in"><div class="eyebrow">Fit With Moussa · Private Coaching</div><h1>Alaa's Tracker</h1>
+<nav class="tabs"><button class="tab" data-t="today" aria-selected="true">Today</button><button class="tab" data-t="train" aria-selected="false">Training</button><button class="tab" data-t="prog" aria-selected="false">Progress</button></nav></div></header>
+<div class="wrap">
+<div class="warn" id="warn">This browser isn't saving your entries. Open the tracker from the link in Chrome or Safari, not inside WhatsApp.</div>
+<div class="datebar"><button id="dPrev" aria-label="Previous day">‹</button><input type="date" id="dDate"><button id="dNext" aria-label="Next day">›</button></div>
+
+<section class="pane on" id="today">
+<div class="card" id="setupCard" style="display:none"><h2>Your start date</h2><div class="mut">The first day of your plan.</div><input type="date" id="startIn" style="margin-top:8px"><button class="btn" id="startBtn">Save</button></div>
+<div class="wk"><span id="wkLbl"></span><label class="chk" style="padding:0"><input type="checkbox" id="trainDay">Training day</label></div>
+<div class="card"><div class="bars" id="bars"></div></div>
+<div class="card" id="slots"></div>
+<div class="card"><h2>Water</h2><div class="mut" style="margin-bottom:8px">1 tap = 1 glass (250 ml) · goal 10–12</div><div class="water" id="water"></div></div>
+<div class="card"><h2>Check-in</h2>
+<label class="chk"><input type="checkbox" id="hProt">Protein at every meal</label>
+<label class="chk"><input type="checkbox" id="hSweet">Sweet was after a meal</label>
+<label class="chk"><input type="checkbox" id="hPeriod">On my period / week before</label>
+<label class="f">Energy today</label><div class="chips" id="energy"></div>
+<label class="f">Note</label><textarea id="note" rows="2" placeholder="Anything to tell Moussa"></textarea></div>
+</section>
+
+<section class="pane" id="train">
+<div class="card"><h2>Group class today</h2><label class="chk"><input type="checkbox" id="cCal">Calisthenics</label><label class="chk"><input type="checkbox" id="cFlex">Flexibility &amp; Mobility</label></div>
+<div class="card"><h2>PT session today</h2><div class="chips" id="sessPick"></div><div class="mut" id="sessName" style="margin-top:8px"></div><div id="exList" style="margin-top:6px"></div></div>
+<div class="card"><h2>Week 4 retest</h2><div id="retest"></div><button class="btn" id="retestBtn">Save retest</button></div>
+<div class="card"><h2>Recent sessions</h2><div class="list" id="recent"></div></div>
+</section>
+
+<section class="pane" id="prog">
+<div class="card"><div class="wk" style="margin:0"><span id="pLbl"></span></div><div class="grid2" id="stats" style="margin-top:8px"></div></div>
+<div class="card"><h2>Best sets this week</h2><div class="list" id="best"></div></div>
+<button class="btn" id="sendBtn">Send this week to Moussa</button>
+<button class="btn ghost" id="backupBtn">Download backup</button>
+<label class="btn ghost" style="text-align:center">Restore backup<input type="file" id="restoreIn" accept=".json" style="display:none"></label>
+</section>
+</div>
+<div class="toast" id="toast">Saved</div>
+<script>
+var D={"slots": [{"id": "breakfast", "name": "Breakfast", "opts": [{"n": "Eggs & toast", "k": 357, "p": 21, "c": 27, "f": 18}, {"n": "Greek yogurt bowl", "k": 487, "p": 32, "c": 46, "f": 22}, {"n": "Ful & cheese plate", "k": 500, "p": 26, "c": 50, "f": 23}, {"n": "Cottage cheese toast", "k": 318, "p": 24, "c": 31, "f": 10}], "train": false}, {"id": "lunch", "name": "Lunch", "opts": [{"n": "Home stew, chicken & rice", "k": 516, "p": 45, "c": 54, "f": 12}, {"n": "Kofta & potato", "k": 530, "p": 37, "c": 34, "f": 27}, {"n": "Fish & potato wedges", "k": 313, "p": 39, "c": 33, "f": 3}, {"n": "Out: Shawerma plate", "k": 560, "p": 52, "c": 36, "f": 26}, {"n": "Out: Grill house", "k": 400, "p": 52, "c": 32, "f": 8}, {"n": "Out: Sushi", "k": 320, "p": 12, "c": 56, "f": 6}, {"n": "Out: Fish restaurant", "k": 377, "p": 50, "c": 34, "f": 4}], "train": false}, {"id": "snack", "name": "Snack", "opts": [{"n": "Orange & almonds", "k": 157, "p": 4, "c": 21, "f": 8}, {"n": "Yogurt & banana", "k": 272, "p": 18, "c": 34, "f": 9}, {"n": "Rayeb & dates", "k": 228, "p": 9, "c": 30, "f": 9}], "train": false}, {"id": "after", "name": "After Training", "opts": [{"n": "Chicken & sweet potato", "k": 434, "p": 54, "c": 40, "f": 6}, {"n": "Beef & pasta", "k": 608, "p": 49, "c": 46, "f": 22}, {"n": "Shrimp or fish & rice", "k": 398, "p": 40, "c": 51, "f": 4}], "train": true}, {"id": "dinner", "name": "Dinner", "opts": [{"n": "Turkey & cheese sandwich", "k": 324, "p": 22, "c": 38, "f": 9}, {"n": "Cottage cheese & apple", "k": 287, "p": 19, "c": 31, "f": 10}, {"n": "Hummus plate", "k": 222, "p": 9, "c": 17, "f": 14}, {"n": "Out: Shawerma plate", "k": 560, "p": 52, "c": 36, "f": 26}, {"n": "Out: Grill house", "k": 400, "p": 52, "c": 32, "f": 8}, {"n": "Out: Sushi", "k": 320, "p": 12, "c": 56, "f": 6}, {"n": "Out: Fish restaurant", "k": 377, "p": 50, "c": 34, "f": 4}], "train": false}, {"id": "sweet", "name": "Daily Sweet", "opts": [{"n": "Dark chocolate", "k": 150, "p": 2, "c": 12, "f": 11}, {"n": "Dates & tahini", "k": 100, "p": 1, "c": 20, "f": 3}, {"n": "Rice pudding", "k": 183, "p": 5, "c": 33, "f": 4}, {"n": "Basbousa or konafa", "k": 160, "p": 2, "c": 20, "f": 8}], "train": false}], "sess": {"A": ["Lower Body", [["Goblet Box Squat", 3, "10"], ["Dumbbell Romanian Deadlift", 3, "10"], ["Hip Thrust", 3, "12"], ["Dumbbell Reverse Lunge (each leg)", 3, "8"], ["Seated Leg Curl", 2, "12"], ["Cable Glute Kickback (each leg)", 2, "12"]]], "B": ["Upper Body + Core", [["Lat Pulldown", 3, "10"], ["Incline Push-up (note box height)", 3, "8"], ["One-Arm Dumbbell Row (each arm)", 3, "10"], ["Seated Dumbbell Shoulder Press", 3, "10"], ["Australian Row", 2, "8"], ["Band Face Pull", 2, "15"], ["Pallof Press (each side)", 3, "10"], ["Farmer Carry (30 m)", 3, "1"]]], "C": ["Full Body + Conditioning", [["Kettlebell Deadlift", 3, "10"], ["Dumbbell Bench Press", 3, "10"], ["Dumbbell Step-up (each leg)", 3, "8"], ["Seated Cable Row", 3, "10"]]]}, "retest": ["Incline push-up max reps", "Plank hold (sec)", "Goblet squat, kg for 10", "Hip thrust, kg for 10", "Lat pulldown, kg for 10", "Forward fold reach"], "T": {"k": 1800, "p": 130, "c": 185, "f": 60}};
+var KEY='alaa-tracker-v1',mem=null;
+function blank(){return {start:'',days:{},sess:{},retest:{}};}
+function load(){try{var s=localStorage.getItem(KEY);return s?JSON.parse(s):blank();}catch(e){return mem||(mem=blank());}}
+var S=load();
+function save(t){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){mem=S;$('warn').style.display='block';}if(t!==false)toast(t);}
+try{localStorage.setItem('__t','1');localStorage.removeItem('__t');}catch(e){document.getElementById('warn').style.display='block';}
+function $(i){return document.getElementById(i);}
+function iso(d){var z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10);}
+function addDays(s,n){var d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return iso(d);}
+function nice(s){var d=new Date(s+'T12:00:00');return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;function toast(t){var e=$('toast');e.textContent=t||'Saved';e.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('show');},1200);}
+var cur=iso(new Date()),tab='today';
+function weekNo(s){if(!S.start)return 0;return Math.floor((new Date(s+'T12:00:00')-new Date(S.start+'T12:00:00'))/864e5/7)+1;}
+function weekRange(s){if(S.start&&weekNo(s)>0){var a=addDays(S.start,(weekNo(s)-1)*7);return [a,addDays(a,6)];}return [addDays(s,-6),s];}
+function dayObj(s,make){if(!S.days[s]){if(!make)return {meals:{},other:{}};S.days[s]={meals:{},other:{},water:0,energy:0};}return S.days[s];}
+function opt(sl,n){for(var i=0;i<sl.opts.length;i++)if(sl.opts[i].n===n)return sl.opts[i];return null;}
+function totals(d){var t={k:0,p:0,c:0,f:0,n:0};D.slots.forEach(function(sl){var o=opt(sl,(d.meals||{})[sl.id]);if(o){t.k+=o.k;t.p+=o.p;t.c+=o.c;t.f+=o.f;}var v=(d.meals||{})[sl.id];if(v&&v!=='Skipped'&&sl.id!=='sweet')t.n++;});return t;}
+
+document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){tab=b.dataset.t;document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===b);});document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.id===tab);});render();window.scrollTo(0,0);};});
+$('dPrev').onclick=function(){cur=addDays(cur,-1);render();};$('dNext').onclick=function(){cur=addDays(cur,1);render();};
+$('dDate').onchange=function(){if(this.value){cur=this.value;render();}};
+$('startBtn').onclick=function(){if(!$('startIn').value)return;S.start=$('startIn').value;save();render();};
+
+function renderToday(){
+ $('setupCard').style.display=S.start?'none':'block';
+ var d=dayObj(cur),w=weekNo(cur);$('wkLbl').innerHTML=S.start?(w>0?'<b>Week '+w+'</b> · '+nice(cur):nice(cur)):nice(cur);
+ $('trainDay').checked=!!d.train;
+ var t=totals(d),T=D.T;
+ $('bars').innerHTML=[['Calories','k',T.k,''],['Protein','p',T.p,'g'],['Carbs','c',T.c,'g'],['Fat','f',T.f,'g']].map(function(x){var v=t[x[1]];return '<div class="bar"><div class="k">'+x[0]+'</div><div class="v">'+v+x[3]+' <span>/ '+x[2]+x[3]+'</span></div><div class="track"><div class="fill" style="width:'+Math.min(100,Math.round(v/x[2]*100))+'%"></div></div></div>';}).join('');
+ var h='';D.slots.forEach(function(sl){var v=(d.meals||{})[sl.id]||'';if(sl.train&&!d.train&&!v)return;var o=opt(sl,v);
+  var ops='<option value="">Not yet</option>'+sl.opts.map(function(x){return '<option value="'+esc(x.n)+'"'+(x.n===v?' selected':'')+'>'+esc(x.n)+' · '+x.k+' kcal</option>';}).join('')+'<option value="Something else"'+(v==='Something else'?' selected':'')+'>Something else</option><option value="Skipped"'+(v==='Skipped'?' selected':'')+'>Skipped</option>';
+  h+='<div class="slot"><div class="nm">'+sl.name+(o?'<span>'+o.k+' kcal · '+o.p+'g protein</span>':'')+'</div><select data-s="'+sl.id+'">'+ops+'</select>';
+  if(v==='Something else')h+='<input data-o="'+sl.id+'" style="margin-top:8px" placeholder="What did you eat?" value="'+esc((d.other||{})[sl.id]||'')+'"><div class="mut" style="margin-top:4px">Not added to your totals. Moussa will see it in your weekly summary.</div>';
+  h+='</div>';});
+ $('slots').innerHTML=h;
+ $('slots').querySelectorAll('select').forEach(function(s){s.onchange=function(){var dd=dayObj(cur,true);dd.meals[s.dataset.s]=s.value;if(!s.value)delete dd.meals[s.dataset.s];save();renderToday();};});
+ $('slots').querySelectorAll('input[data-o]').forEach(function(i){i.onchange=function(){var dd=dayObj(cur,true);dd.other=dd.other||{};dd.other[i.dataset.o]=i.value;save();};});
+ var wh='';for(var i=1;i<=12;i++)wh+='<button data-w="'+i+'" class="'+(i<=(d.water||0)?'on':'')+'">'+i+'</button>';$('water').innerHTML=wh;
+ $('water').querySelectorAll('button').forEach(function(b){b.onclick=function(){var dd=dayObj(cur,true),n=+b.dataset.w;dd.water=(dd.water===n?n-1:n);save(false);renderToday();};});
+ $('hProt').checked=!!d.hProt;$('hSweet').checked=!!d.hSweet;$('hPeriod').checked=!!d.period;$('note').value=d.note||'';
+ $('energy').innerHTML=[1,2,3,4,5].map(function(n){return '<button class="chip'+(d.energy===n?' on':'')+'" data-e="'+n+'">'+n+'</button>';}).join('');
+ $('energy').querySelectorAll('.chip').forEach(function(b){b.onclick=function(){var dd=dayObj(cur,true);dd.energy=+b.dataset.e;save();renderToday();};});
+}
+$('trainDay').onchange=function(){dayObj(cur,true).train=this.checked;save();renderToday();};
+[['hProt','hProt'],['hSweet','hSweet'],['hPeriod','period']].forEach(function(p){$(p[0]).onchange=function(){dayObj(cur,true)[p[1]]=this.checked;save();};});
+$('note').onchange=function(){dayObj(cur,true).note=this.value;save();};
+
+function lastSets(name,before){var ds=Object.keys(S.sess).filter(function(x){return x<before;}).sort().reverse();for(var i=0;i<ds.length;i++){var s=S.sess[ds[i]];if(s&&s.sets&&s.sets[name]&&s.sets[name].some(function(r){return r[0]||r[1];}))return {d:ds[i],sets:s.sets[name]};}return null;}
+function renderTrain(){
+ var d=dayObj(cur);$('cCal').checked=!!d.cCal;$('cFlex').checked=!!d.cFlex;
+ var s=S.sess[cur]||null,pick=s?s.s:'';
+ $('sessPick').innerHTML=['A','B','C'].map(function(k){return '<button class="chip'+(pick===k?' on':'')+'" data-k="'+k+'">Session '+k+'</button>';}).join('')+(pick?'<button class="chip" data-k="">Clear</button>':'');
+ $('sessPick').querySelectorAll('.chip').forEach(function(b){b.onclick=function(){var k=b.dataset.k;if(!k){if(confirm('Clear this session?')){delete S.sess[cur];save('Cleared');}}else{if(!S.sess[cur]||S.sess[cur].s!==k)S.sess[cur]={s:k,sets:{}};var dd=dayObj(cur,true);dd.train=true;save(false);}renderTrain();};});
+ if(!pick){$('sessName').textContent='Pick the session you did with Moussa today.';$('exList').innerHTML='';}
+ else{var info=D.sess[pick];$('sessName').textContent=info[0]+' · log the weight (kg) and reps for each set';
+  var h='';info[1].forEach(function(e){var name=e[0],n=e[1],rx=e[2],ls=lastSets(name,cur),cs=(s.sets[name]||[]);
+   h+='<div class="ex"><div class="nm">'+esc(name)+'</div><div class="last">'+(ls?'Last time ('+nice(ls.d)+'): '+ls.sets.filter(function(r){return r[0]||r[1];}).map(function(r){return (r[0]||'-')+' kg × '+(r[1]||'-');}).join(' · '):'Target: '+n+' × '+rx)+'</div>';
+   for(var i=0;i<n;i++){var r=cs[i]||['',''],p=ls&&ls.sets[i]?ls.sets[i]:['',''];
+    h+='<div class="set"><span>Set '+(i+1)+'</span><input inputmode="decimal" placeholder="'+(p[0]?p[0]+' kg':'kg')+'" data-e="'+esc(name)+'" data-i="'+i+'" data-f="0" value="'+esc(r[0])+'"><input inputmode="numeric" placeholder="'+(p[1]?p[1]+' reps':'reps')+'" data-e="'+esc(name)+'" data-i="'+i+'" data-f="1" value="'+esc(r[1])+'"></div>';}
+   h+='</div>';});
+  h+='<label class="chk"><input type="checkbox" id="condDone"'+(s.cond?' checked':'')+'>Core / conditioning done</label><button class="btn" id="sessSave">Save session</button>';
+  $('exList').innerHTML=h;
+  $('exList').querySelectorAll('input[data-e]').forEach(function(i){i.onchange=function(){var ss=S.sess[cur],e=i.dataset.e;ss.sets[e]=ss.sets[e]||[];var r=ss.sets[e][+i.dataset.i]||['',''];r[+i.dataset.f]=i.value.trim();ss.sets[e][+i.dataset.i]=r;save(false);};});
+  $('condDone').onchange=function(){S.sess[cur].cond=this.checked;save(false);};
+  $('sessSave').onclick=function(){save('Session saved');renderTrain();};}
+ $('retest').innerHTML=D.retest.map(function(r,i){return '<label class="f">'+esc(r)+'</label><input data-r="'+i+'" value="'+esc(S.retest[r]||'')+'">';}).join('');
+ var ds=Object.keys(S.sess).sort().reverse().slice(0,8);
+ $('recent').innerHTML=ds.length?ds.map(function(x){var s=S.sess[x],n=Object.keys(s.sets||{}).filter(function(k){return s.sets[k].some(function(r){return r[0]||r[1];});}).length;return '<div class="it"><span>'+nice(x)+'</span><b>Session '+s.s+'</b><span class="mut">'+n+' exercises logged</span></div>';}).join(''):'<div class="mut">No sessions logged yet.</div>';
+}
+$('cCal').onchange=function(){dayObj(cur,true).cCal=this.checked;save();};$('cFlex').onchange=function(){dayObj(cur,true).cFlex=this.checked;save();};
+$('retestBtn').onclick=function(){$('retest').querySelectorAll('input').forEach(function(i){S.retest[D.retest[+i.dataset.r]]=i.value.trim();});save('Retest saved');};
+
+function weekData(){var r=weekRange(cur),days=[],x=r[0];while(x<=r[1]){days.push(x);x=addDays(x,1);}
+ var logged=days.filter(function(s){var d=S.days[s];return d&&d.meals&&Object.keys(d.meals).length;});
+ var K=0,P=0,meals=0,water=0,wn=0,en=0,enN=0,prot=0,sweetOk=0,other=[],sess=[],cal=0,flex=0;
+ days.forEach(function(s){var d=S.days[s];if(d){if(d.water){water+=d.water;wn++;}if(d.energy){en+=d.energy;enN++;}if(d.hProt)prot++;if(d.hSweet)sweetOk++;if(d.cCal)cal++;if(d.cFlex)flex++;
+  Object.keys(d.other||{}).forEach(function(k){if(d.meals[k]==='Something else'&&d.other[k])other.push(nice(s)+': '+d.other[k]);});}
+  if(S.sess[s])sess.push(s);});
+ logged.forEach(function(s){var t=totals(S.days[s]);K+=t.k;P+=t.p;meals+=t.n;});
+ var n=logged.length||1,best={};
+ sess.forEach(function(s){var ss=S.sess[s];Object.keys(ss.sets||{}).forEach(function(e){ss.sets[e].forEach(function(r){var kg=parseFloat(r[0])||0,rp=parseInt(r[1])||0;if(!kg&&!rp)return;var b=best[e];if(!b||kg>b[0]||(kg===b[0]&&rp>b[1]))best[e]=[kg,rp];});});});
+ return {r:r,logged:logged.length,K:Math.round(K/n),P:Math.round(P/n),meals:(meals/n).toFixed(1),water:wn?(water/wn).toFixed(1):'-',energy:enN?(en/enN).toFixed(1):'-',prot:prot,sweetOk:sweetOk,other:other,sess:sess,cal:cal,flex:flex,best:best};}
+function renderProg(){var w=weekData();$('pLbl').innerHTML=(S.start&&weekNo(cur)>0?'<b style="color:var(--n)">Week '+weekNo(cur)+'</b> · ':'')+nice(w.r[0])+' to '+nice(w.r[1]);
+ $('stats').innerHTML=[['Days logged',w.logged+' / 7'],['Avg calories',w.logged?w.K:'-'],['Avg protein',w.logged?w.P+'g':'-'],['Meals / day',w.logged?w.meals:'-'],['Water / day',w.water+' glasses'],['Avg energy',w.energy],['PT sessions',w.sess.length+' / 3'],['Group classes',(w.cal+w.flex)+' / 2']].map(function(x){return '<div class="stat"><div class="v">'+x[1]+'</div><div class="k">'+x[0]+'</div></div>';}).join('');
+ var b=Object.keys(w.best);$('best').innerHTML=b.length?b.map(function(e){return '<div class="it"><span>'+esc(e)+'</span><b>'+w.best[e][0]+' kg × '+w.best[e][1]+'</b></div>';}).join(''):'<div class="mut">Log a session to see your best sets.</div>';}
+$('sendBtn').onclick=function(){var w=weekData(),L=[];
+ L.push("Alaa's week"+(S.start&&weekNo(cur)>0?' '+weekNo(cur):'')+' ('+nice(w.r[0])+' to '+nice(w.r[1])+')','');
+ L.push('NUTRITION','Days logged: '+w.logged+'/7','Avg calories: '+(w.logged?w.K:'-')+' / 1800','Avg protein: '+(w.logged?w.P+'g':'-')+' / 130g','Meals per day: '+(w.logged?w.meals:'-'),'Protein at every meal: '+w.prot+' days','Sweet after a meal: '+w.sweetOk+' days','Water: '+w.water+' glasses/day','Avg energy: '+w.energy+'/5');
+ if(w.other.length){L.push('Other meals:');w.other.forEach(function(o){L.push('- '+o);});}
+ L.push('','TRAINING','PT sessions: '+w.sess.length+'/3'+(w.sess.length?' ('+w.sess.map(function(s){return S.sess[s].s;}).join(', ')+')':''),'Calisthenics: '+(w.cal?'yes':'no')+' · Flexibility: '+(w.flex?'yes':'no'));
+ Object.keys(w.best).forEach(function(e){L.push(e+': '+w.best[e][0]+' kg x '+w.best[e][1]);});
+ var notes=[];var x=w.r[0];while(x<=w.r[1]){var d=S.days[x];if(d&&d.note)notes.push(nice(x)+': '+d.note);if(d&&d.period)notes.push(nice(x)+': period week');x=addDays(x,1);}
+ if(notes.length){L.push('','NOTES');notes.forEach(function(n){L.push('- '+n);});}
+ var rt=Object.keys(S.retest).filter(function(k){return S.retest[k];});if(rt.length){L.push('','RETEST');rt.forEach(function(k){L.push(k+': '+S.retest[k]);});}
+ window.location.href='https://wa.me/201065804951?text='+encodeURIComponent(L.join('\n'));};
+$('backupBtn').onclick=function(){var a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(S));a.download='alaa-tracker-backup-'+iso(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();};
+$('restoreIn').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(x&&x.days){S=x;save('Restored');render();}}catch(e){toast('Not a backup file');}};r.readAsText(f);};
+function render(){$('dDate').value=cur;if(tab==='today')renderToday();else if(tab==='train')renderTrain();else renderProg();}
+render();
+</script></body></html>

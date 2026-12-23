@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>My Clients</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My Clients"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0d0f0d">
+<style>
+:root{color-scheme:dark;--bg:#0d0f0d;--p:#151815;--p2:#1b1f1b;--lime:#c6f24e;--amber:#f2b84e;--blue:#7ec8e3;--red:#ff8b7b;--t:#eef0ea;--m:#9aa398;--l:#2a2f28}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+body{background:var(--bg);color:var(--t);font:15px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+.w{max-width:760px;margin:0 auto;padding:0 16px}button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--l);padding:calc(10px + env(safe-area-inset-top)) 0 10px}
+header .w{display:flex;align-items:center;gap:8px}h1{font-size:19px;flex:1;line-height:1.2}h1 small{display:block;font-size:12.5px;font-weight:500;color:var(--m)}
+.b{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--l);background:var(--p2);font-weight:700;display:inline-flex;align-items:center;justify-content:center}.b.go{background:var(--lime);color:var(--bg);border-color:var(--lime)}.b.lo{color:var(--red)}.b.f{width:100%;margin-top:8px}
+nav{position:fixed;z-index:6;bottom:0;left:0;right:0;background:var(--p);border-top:1px solid var(--l);padding-bottom:env(safe-area-inset-bottom)}nav .w{display:grid;grid-template-columns:repeat(5,1fr);padding:0 6px}nav button{height:56px;border:0;background:none;font-size:13px;font-weight:700;color:var(--m)}nav .on{color:var(--lime);box-shadow:inset 0 3px var(--lime)}
+.k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.k div{background:var(--p);border:1px solid var(--l);border-radius:12px;padding:11px 6px;text-align:center}.k b{display:block;font-size:20px;color:var(--lime)}.k span{font-size:12px;color:var(--m)}
+.c{background:var(--p);border:1px solid var(--l);border-radius:14px;padding:13px 14px;margin-top:10px}.c.mine{background:rgba(198,242,78,.07);border-color:transparent;color:var(--lime);padding:10px 14px}.c.bad{border-color:var(--red)}.c.fin{opacity:.72}
+.r{display:flex;align-items:center;gap:12px}.r time{font-weight:800;width:50px;font-size:16px}.r .n{flex:1;min-width:0}.r .n b{display:block;font-size:16px}.r .n span{font-size:12.5px;color:var(--m)}.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--p2);white-space:nowrap}.tag.g{background:var(--lime);color:var(--bg)}.tag.a{color:var(--amber)}.tag.x{color:var(--red)}
+.act{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:11px}.a .b{padding:0;font-size:13.5px;border-radius:10px}.warn{font-size:12.5px;color:var(--red);margin-top:7px}.mu{color:var(--m);font-size:13.5px}.am{color:var(--amber)}
+h2{font-size:17px;margin:24px 0 4px}.bar{height:10px;border-radius:5px;background:var(--p2);overflow:hidden;margin:9px 0 4px}.bar i{display:block;height:100%;background:var(--lime);border-radius:5px}
+.dots{display:flex;gap:4px;flex-wrap:wrap;margin-top:9px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--l)}.dots .o{background:var(--lime)}
+label{display:block;font-size:12.5px;color:var(--m);margin-top:11px}input,select,textarea{display:block;width:100%;height:46px;margin-top:4px;border-radius:10px;border:1px solid #3a4138;background:var(--bg);color:var(--t);font:600 16px -apple-system,system-ui,sans-serif;padding:0 10px;-webkit-appearance:none;appearance:none}textarea{height:76px;padding:10px;font-weight:400}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+input[type=checkbox]{width:24px;height:24px;display:inline-block;margin:0 9px 0 0;padding:0;vertical-align:middle;-webkit-appearance:auto;appearance:auto;accent-color:var(--lime)}
+dialog{margin:auto auto 0;width:100%;max-width:560px;max-height:88dvh;overflow:auto;background:var(--p);color:var(--t);border:1px solid var(--l);border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}dialog::backdrop{background:rgba(0,0,0,.65)}dialog h3{font-size:19px}
+.sl{display:grid;grid-template-columns:1fr 1fr 46px;gap:6px;align-items:end}.sl .b{padding:0;height:46px;color:var(--red)}
+.msg{background:rgba(242,184,78,.1);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:13.5px}.msg b{color:var(--amber)}
+.wk{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--l)}.wk>b{font-size:14px}.wk>b small{display:block;color:var(--m);font-weight:500}.ch{display:flex;flex-wrap:wrap;gap:5px}.ch button{border:1px solid var(--l);background:var(--p2);border-radius:9px;min-height:36px;padding:0 9px;font-size:13px}.ch .cl{color:var(--blue)}.ch .d{border-color:var(--lime)}.ch .z{text-decoration:line-through;color:var(--m)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+</style></head><body>
+<header><div class="w"><button class="b" id="pv" aria-label="Back">‹</button><h1 id="ti"></h1><button class="b" id="td">Today</button><button class="b" id="nx" aria-label="Forward">›</button></div></header>
+<main class="w"><div class="msg" id="tip"><b>Put this on your Home Screen first.</b> Safari: Share → Add to Home Screen. Always open it from the icon, because the icon keeps its own data.</div><div class="msg" id="err" hidden><b>Not saving.</b> Turn off Private mode.</div><div id="v"></div></main>
+<nav><div class="w"><button data-v="day">Today</button><button data-v="week">Week</button><button data-v="clients">Clients</button><button data-v="money">Money</button><button data-v="data">Data</button></div></nav>
+<dialog id="dg"></dialog><input type="file" id="file" hidden accept=".txt,.json,text/plain,application/json">
+<script>
+(function(){'use strict';
+var KEY='fwm-studio-v1',DL=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
+var S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+function fresh(){return {v:1,clients:[],classes:[],log:{},extra:[],set:{goal:0,rate:0,mine:[],offers:[]},backup:null}}
+if(!S||!S.clients)S=fresh();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));$('#err').hidden=true}catch(e){$('#err').hidden=false}}
+var uid=function(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)};
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function dt(s){var p=s.split('-');return new Date(+p[0],p[1]-1,+p[2])}function add(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
+function now(){var d=new Date();return d.getHours()<4?add(d,-1):add(d,0)}function nice(d){return DL[d.getDay()]+' '+MO[d.getMonth()]+' '+d.getDate()}
+function mins(t){var p=t.split(':');return p[0]*60+ +p[1]}function num(v){var n=parseFloat(String(v==null?'':v).replace(/,/g,'').replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}));return isNaN(n)?0:n}
+function money(n){return Math.round(n).toLocaleString('en-US')}
+var cur=now(),view='day',mon=iso(now()).slice(0,7);
+var cl=function(id){return S.clients.filter(function(c){return c.id==id})[0]},ks=function(id){return S.classes.filter(function(c){return c.id==id})[0]};
+/* occurrences for one date */
+function items(d){var k=iso(d),w=d.getDay(),r=[];
+ function push(kind,ref,t,x){var key=k+'|'+ref.id+'|'+t,l=S.log[key]||{};r.push({key:key,kind:kind,ref:ref,name:ref.name,t:t,l:l,x:x})}
+ S.classes.forEach(function(c){if(c.off&&k>=c.off)return;if(c.d==w)push('class',c,c.t)});
+ S.clients.forEach(function(c){if(c.paused)return;(c.slots||[]).forEach(function(s){if(s.d==w&&(!s.from||k>=s.from))push('pt',c,s.t)})});
+ S.extra.forEach(function(e){if(e.date!=k)return;var c=cl(e.ref)||ks(e.ref);if(c)push(cl(e.ref)?'pt':'class',c,e.t,e)});
+ // anything already logged stays visible after a timetable change
+ for(var q in S.log){var p=q.split('|');if(p[0]==k&&!r.some(function(i){return i.key==q})){var c=cl(p[1])||ks(p[1]);if(c)push(cl(p[1])?'pt':'class',c,p[2])}}
+ return r.sort(function(a,b){return mins(a.t)-mins(b.t)})}
+function live(i){return i.l.st!='cancel'&&i.l.st!='moved'}
+function mine(d){return S.set.mine.filter(function(m){return m.d==d.getDay()})}
+function clash(i,all,d){var a=mins(i.t),x=all.filter(function(o){return o!==i&&live(o)&&Math.abs(mins(o.t)-a)<60})[0];if(x)return 'Overlaps '+x.name+' at '+x.t;
+ var m=mine(d).filter(function(m){return a<mins(m.to)&&a+60>mins(m.from)})[0];return m?'On top of your '+m.label+'. Use its Slot B':''}
+function used(c){var n=0;for(var q in S.log){var p=q.split('|');if(p[1]==c.id&&(S.log[q].st=='done'||S.log[q].st=='noshow'))n++}return n}
+function left(c){if(c.base==null)return null;return c.base+(c.packs||[]).reduce(function(t,p){return t+p.n},0)-used(c)}
+function setLeft(c,n){c.base=n==null?null:n-(c.packs||[]).reduce(function(t,p){return t+p.n},0)+used(c)}
+function leftTag(c){var n=left(c);return n==null?'<span class="tag a">set sessions</span>':n<=0?'<span class="tag x">renew now</span>':n<=2?'<span class="tag a">'+n+' left</span>':'<span class="tag">'+n+' left</span>'}
+var ST={done:['Done','g'],noshow:['No-show','a'],cancel:['Cancelled','x'],moved:['Moved','']};
+/* ---------- views ---------- */
+function draw(){var y=scrollY;$$('nav button').forEach(function(b){b.className=b.dataset.v==view?'on':''});
+ var dn=view=='day'||view=='week'||view=='money';['pv','nx','td'].forEach(function(i){$('#'+i).hidden=!dn});
+ ({day:day,week:week,clients:clients,money:moneyV,data:data})[view]();scrollTo(0,y)}
+function title(a,b){$('#ti').innerHTML=esc(a)+(b?'<small>'+esc(b)+'</small>':'')}
+function day(){var all=items(cur),act=all.filter(live),dn=all.filter(function(i){return i.l.st=='done'}).length,rn=S.clients.filter(function(c){var n=left(c);return !c.paused&&n!=null&&n<=2});
+ title(nice(cur),iso(cur)==iso(now())?'Today':'');
+ var h='';if(!S.clients.length&&!S.classes.length)h='<div class="msg"><b>Start here.</b> Open Data, tap “Load a file” and pick your clients setup file.</div>';
+ h+='<div class="k"><div><b>'+act.length+'</b><span>booked</span></div><div><b>'+dn+'</b><span>done</span></div><div><b class="'+(rn.length?'am':'')+'">'+rn.length+'</b><span>to renew</span></div></div>';
+ var rows=all.map(function(i){return {t:mins(i.t),h:card(i,all)}}).concat(mine(cur).map(function(m){return {t:mins(m.from)-.5,h:'<div class="c mine"><div class="r"><time>'+m.from+'</time><div class="n"><b>'+esc(m.label)+'</b><span>You, until '+m.to+'. Not for sale</span></div></div></div>'}}));
+ rows.sort(function(a,b){return a.t-b.t});h+=rows.map(function(r){return r.h}).join('')||'<p class="mu">Nothing booked.</p>';
+ h+='<button class="b f" data-a="extra">+ Add one session</button>';
+ if(rn.length)h+='<h2>Renewals</h2>'+rn.map(cCard).join('');$('#v').innerHTML=h}
+function card(i,all){var st=i.l.st,w=live(i)&&!st?clash(i,all,cur):'',pt=i.kind=='pt';
+ return '<div class="c'+(st?' fin':'')+(w?' bad':'')+'"><div class="r"><time>'+i.t+'</time><div class="n"><b>'+esc(i.name)+'</b><span>'+(pt?esc(i.ref.type||'PT'):'Class'+(i.l.n?' · '+i.l.n+' people':''))+(i.l.note?' · '+esc(i.l.note):'')+'</span></div>'+(st?'<button class="tag '+ST[st][1]+'" data-a="undo" data-k="'+esc(i.key)+'" style="border:0;min-height:36px">'+ST[st][0]+' ✕</button>':pt?leftTag(i.ref):'')+'</div>'+(w?'<div class="warn">'+esc(w)+'</div>':'')+
+ (st?'':'<div class="act" data-k="'+esc(i.key)+'"><button class="b go" data-a="done">Done</button>'+(pt?'<button class="b" data-a="noshow">No-show</button>':'')+'<button class="b" data-a="move">Move</button><button class="b" data-a="cancel">Cancel</button>'+'</div>')+'</div>'}
+function sat(d){return add(d,-((d.getDay()+1)%7))}
+function week(){var a=sat(cur);title(MO[a.getMonth()]+' '+a.getDate()+' – '+MO[add(a,6).getMonth()]+' '+add(a,6).getDate(),'Week');var tot=0,c=0,h='',free=[];
+ for(var n=0;n<7;n++){var d=add(a,n),it=items(d);it.filter(live).forEach(function(i){i.kind=='pt'?tot++:c++});
+  S.set.offers.forEach(function(o){if(o.d==d.getDay()&&!it.some(function(i){return live(i)&&Math.abs(mins(i.t)-mins(o.t))<60}))free.push(o)});
+  h+='<div class="wk"><b>'+DL[d.getDay()]+'<small>'+d.getDate()+'</small></b><div class="ch">'+(it.map(function(i){return '<button data-a="goto" data-d="'+iso(d)+'" class="'+(i.kind=='class'?'cl ':'')+(i.l.st=='done'?'d ':'')+(live(i)?'':'z')+'">'+i.t+' '+esc(i.name)+'</button>'}).join('')||'<span class="mu">Free</span>')+'</div></div>'}
+ $('#v').innerHTML='<div class="k"><div><b>'+tot+'</b><span>PT sessions</span></div><div><b>'+c+'</b><span>classes</span></div><div><b>'+free.length+'</b><span>hours to sell</span></div></div>'+h+
+ '<h2>Offer these first</h2><p class="mu">Free hours that don’t touch your own training.</p><div class="ch" style="margin-top:8px">'+(free.map(function(o){return '<span class="tag" style="padding:9px 12px">'+DL[o.d]+' '+o.t+'</span>'}).join('')||'<span class="mu">'+(S.set.offers.length?'None free this week.':'Load your setup file to see these.')+'</span>')+'</div>'+(free.length?'<button class="b f" data-a="copyfree">Copy for WhatsApp</button><p class="mu" id="cm" role="status"></p>':'');week.free=free}
+function slotsTxt(c){return (c.slots||[]).slice().sort(function(a,b){return (a.d+1)%7-(b.d+1)%7||mins(a.t)-mins(b.t)}).map(function(s){return DL[s.d]+' '+s.t}).join(' · ')}
+function phone(c){var p=String(c.phone||'').replace(/[٠-٩]/g,function(x){return x.charCodeAt(0)-1632}).replace(/\D/g,'').replace(/^00/,'');if(/^01\d{9}$/.test(p))p='2'+p;return p}
+function cCard(c){var n=left(c),lp=(c.packs||[]).slice(-1)[0],size=lp?lp.n:c.size||0,ow=(c.packs||[]).filter(function(p){return !p.paid}).reduce(function(t,p){return t+p.price},0),ph=phone(c),first=c.name.split(' ')[0];
+ var msg=n!=null&&n<=0?'Hi '+first+'! You finished your package. Want me to renew it so you keep your times?':'Hi '+first+'! You have '+n+' session'+(n==1?'':'s')+' left in your package. Want me to renew it so you keep your times?';
+ return '<div class="c"><div class="r"><div class="n"><b>'+esc(c.name)+'</b><span>'+esc(c.type||'PT')+(c.paused?' · Paused':'')+' · '+(esc(slotsTxt(c))||'<span class="am">no times yet</span>')+'</span></div>'+leftTag(c)+'</div>'+
+ (size&&n!=null&&size<=30?'<div class="dots" aria-hidden="true">'+Array.apply(0,Array(size)).map(function(_,i){return '<i class="'+(i<size-Math.max(0,n)?'':'o')+'"></i>'}).join('')+'</div>':'')+(ow?'<div class="warn">Owes '+money(ow)+' EGP</div>':'')+(c.note?'<p class="mu" style="margin-top:7px">'+esc(c.note)+'</p>':'')+
+ '<div class="act" style="grid-template-columns:repeat(3,1fr)"><button class="b" data-a="edit" data-id="'+c.id+'">Edit</button><button class="b'+(n!=null&&n<=2?' go':'')+'" data-a="renew" data-id="'+c.id+'">Renew</button>'+(ph?'<a class="b" target="_blank" rel="noopener" href="https://wa.me/'+ph+'?text='+encodeURIComponent(msg)+'">WhatsApp</a>':'<button class="b" data-a="edit" data-id="'+c.id+'">+ Phone</button>')+'</div></div>'}
+function clients(){var l=S.clients.slice().sort(function(a,b){return (!!a.paused-!!b.paused)||((left(a)==null?99:left(a))-(left(b)==null?99:left(b)))||a.name.localeCompare(b.name)});title('Clients',l.filter(function(c){return !c.paused}).length+' active');
+ $('#v').innerHTML='<button class="b go f" data-a="newc">+ New client</button>'+l.map(cCard).join('')+'<h2>Classes</h2>'+S.classes.slice().sort(function(a,b){return (a.d+1)%7-(b.d+1)%7||mins(a.t)-mins(b.t)}).map(function(c){return '<div class="c"><div class="r"><div class="n"><b>'+esc(c.name)+'</b><span>'+DL[c.d]+' '+c.t+'</span></div><button class="b" data-a="editk" data-id="'+c.id+'">Edit</button></div></div>'}).join('')+'<button class="b f" data-a="newk">+ New class</button>'}
+function moneyV(){var p=mon.split('-');title(MO[p[1]-1]+' '+p[0],'Money');var rec=0,due=0,cc=0,pt=0,ns=0,rows=[];
+ S.clients.forEach(function(c){(c.packs||[]).forEach(function(k,i){if(k.paid&&k.paid.slice(0,7)==mon){rec+=k.price;rows.push([k.paid,c.name,k.price])}if(!k.paid&&k.price)due+=k.price})});
+ for(var q in S.log)if(q.slice(0,7)==mon){var id=q.split('|')[1],st=S.log[q].st;if(ks(id)){if(st=='done')cc++}else if(st=='done')pt++;else if(st=='noshow')ns++}
+ var cm=cc*num(S.set.rate),tot=rec+cm,g=num(S.set.goal);
+ $('#v').innerHTML='<div class="c"><span class="mu">Earned this month</span><div style="font-size:34px;font-weight:800;color:var(--lime)">'+money(tot)+' <small style="font-size:16px">EGP</small></div>'+(g?'<div class="bar"><i style="width:'+Math.min(100,tot/g*100)+'%"></i></div><span class="mu">'+Math.round(tot/g*100)+'% of '+money(g)+'</span>':'')+'</div><div class="k"><div><b>'+pt+'</b><span>PT done</span></div><div><b>'+cc+'</b><span>classes done</span></div><div><b class="'+(ns?'am':'')+'">'+ns+'</b><span>no-shows</span></div></div>'+
+ '<div class="c"><div class="r"><div class="n"><b>'+money(rec)+' EGP</b><span>Packages paid</span></div></div><div class="r" style="margin-top:10px"><div class="n"><b>'+money(cm)+' EGP</b><span>Classes'+(num(S.set.rate)?' at '+money(num(S.set.rate))+' each':'. Set your class rate in Data')+'</span></div></div>'+(due?'<div class="r" style="margin-top:10px"><div class="n"><b class="am">'+money(due)+' EGP</b><span>Still owed to you</span></div></div>':'')+'</div>'+
+ '<h2>Owed</h2>'+(S.clients.map(function(c){return (c.packs||[]).map(function(k,i){return k.paid||!k.price?'':'<div class="c"><div class="r"><div class="n"><b>'+esc(c.name)+'</b><span>'+k.n+' sessions · '+money(k.price)+' EGP · '+nice(dt(k.date))+'</span></div><button class="b go" data-a="paid" data-id="'+c.id+'" data-i="'+i+'">Paid</button></div></div>'}).join('')}).join('')||'<p class="mu">Nobody owes you.</p>')+
+ '<h2>Paid</h2>'+(rows.sort().reverse().map(function(r){return '<div class="c"><div class="r"><div class="n"><b>'+esc(r[1])+'</b><span>'+nice(dt(r[0]))+'</span></div><b>'+money(r[2])+'</b></div></div>'}).join('')||'<p class="mu">Payments appear when you tap Renew.</p>')}
+function data(){title('Data',S.backup?'Last backup '+nice(dt(S.backup)):'No backup yet');
+ $('#v').innerHTML='<h2>Backup</h2><p class="mu">Client data lives only on this phone, never on GitHub. Back up every Saturday.</p><button class="b go f" data-a="exp">Save backup</button><button class="b f" data-a="copy">Copy for Claude</button><button class="b f" data-a="imp">Load a file</button><p id="dm" class="am" role="status" style="margin-top:8px"></p><h2>Settings</h2><div class="g2"><label>Monthly goal (EGP)<input data-set="goal" inputmode="numeric" value="'+(S.set.goal||'')+'"></label><label>Pay per class (EGP)<input data-set="rate" inputmode="numeric" value="'+(S.set.rate||'')+'"></label></div>'+
+ '<h2>Your protected hours</h2>'+(S.set.mine.slice().sort(function(a,b){return (a.d+1)%7-(b.d+1)%7}).map(function(m){return '<div class="wk"><b>'+DL[m.d]+'</b><span>'+m.from+'–'+m.to+' '+esc(m.label)+'</span></div>'}).join('')||'<p class="mu">Load your setup file.</p>')}
+/* ---------- forms ---------- */
+var D=$('#dg');function open(h){D.innerHTML='<form method="dialog">'+h+'<button type="button" class="b f" data-a="x">Close</button></form>';D.showModal()}
+function v(n){var e=D.querySelector('[name='+n+']');return e?(e.type=='checkbox'?e.checked:e.value.trim()):''}
+function days(s,n){return '<select '+(n?'name="'+n+'"':'class="sd"')+' aria-label="Day">'+[6,0,1,2,3,4,5].map(function(i){return '<option value="'+i+'"'+(i==s?' selected':'')+'>'+DL[i]+'</option>'}).join('')+'</select>'}
+function slotRow(s){return '<div class="sl">'+days(s.d)+'<input class="st" type="time" aria-label="Time" value="'+esc(s.t)+'"><button type="button" class="b" data-a="rmslot" aria-label="Remove">✕</button></div>'}
+function form(c){var n=c.id?left(c):null;open('<h3>'+(c.id?'Edit client':'New client')+'</h3><input type="hidden" name="id" value="'+(c.id||'')+'"><label>Name<input name="name" value="'+esc(c.name)+'"></label><div class="g2"><label>Type<select name="type">'+['PT','Duo','Group PT','Online'].map(function(t){return '<option'+(t==(c.type||'PT')?' selected':'')+'>'+t+'</option>'}).join('')+'</select></label><label>WhatsApp<input name="phone" type="tel" placeholder="01…" value="'+esc(c.phone)+'"></label></div><div class="g2"><label>Sessions left now<input name="left" inputmode="numeric" value="'+(n==null?'':n)+'"></label><label>Package size<input name="size" inputmode="numeric" value="'+(c.size||'')+'"></label></div><label>Package price (EGP)<input name="price" inputmode="numeric" value="'+(c.price||'')+'"></label><label>Weekly times</label><div id="sls">'+(c.slots||[]).map(slotRow).join('')+'</div><button type="button" class="b f" data-a="addslot">+ Add a time</button><p class="warn" id="fw"></p><label>Notes<textarea name="note">'+esc(c.note)+'</textarea></label>'+(c.id?'<label><input type="checkbox" name="paused"'+(c.paused?' checked':'')+'>Paused</label>':'')+'<button type="button" class="b go f" data-a="savec">Save</button>'+(c.id?'<button type="button" class="b lo f" data-a="delc">Delete client</button>':''))}
+function readSlots(){return $$('.sl',D).map(function(r){return {d:+$('.sd',r).value,t:$('.st',r).value}}).filter(function(s){return s.t})}
+function slotCheck(){var id=v('id'),w=[];readSlots().forEach(function(s){var a=mins(s.t),m=S.set.mine.filter(function(m){return m.d==s.d&&a<mins(m.to)&&a+60>mins(m.from)})[0];if(m)w.push(DL[s.d]+' '+s.t+' is on your '+m.label);
+ S.clients.forEach(function(c){if(c.id!=id&&!c.paused)(c.slots||[]).forEach(function(o){if(o.d==s.d&&Math.abs(mins(o.t)-a)<60)w.push(DL[s.d]+' '+s.t+' overlaps '+c.name)})});S.classes.forEach(function(c){if(c.d==s.d&&Math.abs(mins(c.t)-a)<60)w.push(DL[s.d]+' '+s.t+' overlaps '+c.name)})});var f=$('#fw');if(f)f.textContent=w.join('. ')}
+D.addEventListener('input',slotCheck);D.addEventListener('click',function(e){if(e.target==D)D.close()});
+function clsForm(c){open('<h3>'+(c.id?'Edit class':'New class')+'</h3><input type="hidden" name="id" value="'+(c.id||'')+'"><label>Name<input name="name" value="'+esc(c.name)+'"></label><div class="g2"><label>Day'+days(c.d==null?0:c.d,'d')+'</label><label>Time<input name="t" type="time" value="'+esc(c.t||'19:00')+'"></label></div><button type="button" class="b go f" data-a="savek">Save</button>'+(c.id?'<button type="button" class="b lo f" data-a="delk">Remove class</button>':''))}
+/* ---------- actions ---------- */
+function log(k,o){S.log[k]=o;save()}
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var a=b.dataset.a,k=b.dataset.k||(b.parentNode.dataset||{}).k,c=b.dataset.id&&cl(b.dataset.id);
+ if(b.dataset.v){view=b.dataset.v;draw();scrollTo(0,0);return}
+ if(b.id=='pv'||b.id=='nx'){var s=b.id=='pv'?-1:1;if(view=='money'){var p=mon.split('-');mon=iso(new Date(+p[0],p[1]-1+s,1)).slice(0,7)}else cur=add(cur,view=='week'?7*s:s);return draw()}
+ if(b.id=='td'){cur=now();mon=iso(now()).slice(0,7);return draw()}
+ var id=k&&k.split('|')[1];
+ switch(a){
+ case 'done':if(ks(id)){open('<h3>'+esc(ks(id).name)+'</h3><label>How many people came?<input name="n" inputmode="numeric"></label><label>Note<input name="note"></label><button type="button" class="b go f" data-a="okc" data-k="'+esc(k)+'">Done</button>')}else{log(k,{st:'done'});draw()}break;
+ case 'okc':log(k,{st:'done',n:num(v('n'))||undefined,note:v('note')||undefined});D.close();draw();break;
+ case 'noshow':log(k,{st:'noshow'});draw();break;
+ case 'cancel':log(k,{st:'cancel'});draw();break;
+ case 'undo':var l=S.log[k];if(l&&l.to)S.extra=S.extra.filter(function(x){return x.id!=l.to||S.log[x.date+'|'+x.ref+'|'+x.t]});delete S.log[k];save();draw();break;
+ case 'move':open('<h3>Move '+esc((cl(id)||ks(id)).name)+'</h3><div class="g2"><label>New date<input name="date" type="date" value="'+k.split('|')[0]+'"></label><label>New time<input name="t" type="time" value="'+k.split('|')[2]+'"></label></div><p class="mu" style="margin-top:8px">This time only. For a permanent change, edit the client.</p><button type="button" class="b go f" data-a="okm" data-k="'+esc(k)+'">Move</button>');break;
+ case 'okm':var nk=v('date')+'|'+id+'|'+v('t');if(!v('date')||!v('t')||nk==k)return;var x={id:uid(),date:v('date'),ref:id,t:v('t')};S.extra=S.extra.filter(function(y){return !(y.date+'|'+y.ref+'|'+y.t==k)});S.extra.push(x);log(k,{st:'moved',to:x.id,note:'to '+nice(dt(x.date))+' '+x.t});D.close();draw();break;
+ case 'extra':if(!S.clients.length&&!S.classes.length){view='clients';draw();break}open('<h3>Add one session</h3><label>Who<select name="ref">'+S.clients.concat(S.classes).map(function(c){return '<option value="'+c.id+'">'+esc(c.name)+(c.d!=null?' (class)':'')+'</option>'}).join('')+'</select></label><div class="g2"><label>Date<input name="date" type="date" value="'+iso(cur)+'"></label><label>Time<input name="t" type="time"></label></div><button type="button" class="b go f" data-a="oke">Add</button>');break;
+ case 'oke':if(!v('t')||!v('date'))return;S.extra.push({id:uid(),date:v('date'),ref:v('ref'),t:v('t')});save();D.close();draw();break;
+ case 'goto':cur=dt(b.dataset.d);view='day';draw();scrollTo(0,0);break;
+ case 'copyfree':var g={};week.free.forEach(function(o){(g[o.d]=g[o.d]||[]).push(o.t)});copy('I have these times open:\n'+[6,0,1,2,3,4,5].filter(function(i){return g[i]}).map(function(i){return DL[i]+': '+g[i].join(', ')}).join('\n'),'#cm','Copied. Paste it in WhatsApp.');break;
+ case 'newc':form({name:'',slots:[]});break;case 'edit':form(c);slotCheck();break;
+ case 'addslot':$('#sls').insertAdjacentHTML('beforeend',slotRow({d:0,t:''}));break;case 'rmslot':b.parentNode.remove();slotCheck();break;
+ case 'savec':if(!v('name'))return;var o=cl(v('id')),nw=!o;if(nw){o={id:uid(),packs:[]};S.clients.push(o)}var os=o.slots||[];o.name=v('name');o.type=v('type');o.phone=v('phone');o.size=num(v('size'))||null;o.price=num(v('price'))||null;o.note=v('note');o.paused=!!v('paused');
+  o.slots=readSlots().map(function(s){var m=os.filter(function(q){return q.d==s.d&&q.t==s.t})[0];return m||{d:s.d,t:s.t,from:iso(now())}});var L=v('left');if(L==='')o.base=null;else if(num(L)!==left(o))setLeft(o,num(L));save();D.close();draw();break;
+ case 'delc':if(confirm('Delete this client, their sessions and payments? This can’t be undone.')){var di=v('id');S.clients=S.clients.filter(function(q){return q.id!=di});S.extra=S.extra.filter(function(q){return q.ref!=di});for(var q in S.log)if(q.split('|')[1]==di)delete S.log[q];save();D.close();draw()}break;
+ case 'renew':open('<h3>Renew '+esc(c.name)+'</h3><div class="g2"><label>Sessions<input name="n" inputmode="numeric" value="'+(c.size||'')+'"></label><label>Price (EGP)<input name="price" inputmode="numeric" value="'+(c.price||'')+'"></label></div><label><input type="checkbox" name="paid" checked>Paid today</label><button type="button" class="b go f" data-a="okr" data-id="'+c.id+'">Renew</button>');break;
+ case 'okr':var n=num(v('n')),pr=num(v('price'));if(!n)return;if(c.base==null)c.base=used(c);c.packs=c.packs||[];c.packs.push({date:iso(now()),n:n,price:pr,paid:v('paid')?iso(now()):null});c.size=n;if(pr)c.price=pr;save();D.close();draw();break;
+ case 'paid':c.packs[+b.dataset.i].paid=iso(now());save();draw();break;
+ case 'newk':clsForm({name:''});break;case 'editk':clsForm(ks(b.dataset.id));break;
+ case 'savek':if(!v('name')||!v('t'))return;var t=ks(v('id'));if(!t){t={id:uid()};S.classes.push(t)}t.name=v('name');t.d=+v('d');t.t=v('t');save();D.close();draw();break;
+ case 'delk':if(confirm('Remove this class from your timetable? Past ones stay in your log.')){ks(v('id')).off=iso(now());save();D.close();draw()}break;
+ case 'exp':share();break;case 'copy':copy(dump(),'#dm','Copied. Paste it to Claude.');break;case 'imp':$('#file').click();break;case 'x':D.close();break}});
+document.addEventListener('change',function(e){var s=e.target.dataset&&e.target.dataset.set;if(s){S.set[s]=num(e.target.value);save()}});
+function dump(){return JSON.stringify({app:'fwm-studio',exported:iso(now()),data:S},null,1)}
+function copy(t,m,x){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$(m).textContent=x},function(){$(m).textContent='Copy failed.'})}
+function share(){var n='clients-backup-'+iso(now())+'.txt',f=new File([dump()],n,{type:'text/plain'});function ok(){S.backup=iso(now());save();draw();$('#dm').textContent='Backup saved.'}
+ function dl(){var a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=n;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},9e3);ok()}
+ if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).then(ok,function(e){if(e.name!='AbortError')dl()});else dl()}
+$('#file').addEventListener('change',function(){var f=this.files[0];this.value='';if(!f)return;f.text().then(function(t){var o=JSON.parse(t);if(o.app!='fwm-studio'||!o.data||!Array.isArray(o.data.clients))throw 0;
+ if(S.clients.length&&!confirm('Replace everything here with this file?'))return;var n=fresh();for(var k in n)if(o.data[k]!=null)n[k]=o.data[k];
+ var bad=/[^\w-]/;n.clients.concat(n.classes).forEach(function(c){if(bad.test(c.id))c.id=uid()});S=n;save();view='day';draw();scrollTo(0,0)}).catch(function(){$('#dm').textContent='That file isn’t from this app.'})});
+$('#tip').hidden=!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches);
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+var ld=iso(now());document.addEventListener('visibilitychange',function(){if(!document.hidden&&ld!=iso(now())){cur=now();ld=iso(now());if(!D.open)draw()}});
+draw()})();
+</script></body></html>
